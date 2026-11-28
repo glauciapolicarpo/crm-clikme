@@ -277,6 +277,13 @@ pre.cod b{color:var(--destaque-texto);font-weight:400}
 .importa{border:var(--traco-hairline) dashed var(--linha-controle);border-radius:var(--raio-botao);padding:var(--esp-3);display:grid;gap:var(--esp-2)}
 .fila li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--esp-3);align-items:center;padding:var(--esp-2) 0;border-bottom:var(--traco-hairline) solid var(--linha)}
 .fila li:last-child{border-bottom:0}
+.chat-ferr{display:flex;flex-wrap:wrap;gap:var(--esp-2);align-items:center;padding:var(--esp-2) var(--esp-3);border-bottom:var(--traco-hairline) solid var(--linha)}
+.chat-ferr select.inp{min-height:34px;padding-top:4px;padding-bottom:4px;font-size:13px;flex:1 1 100%;min-width:0}
+[hidden]{display:none!important}
+.chat-item[data-sel="true"]{background:var(--acao-veu)}
+.chat-item .marca{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--linha-controle);display:grid;place-items:center;flex:none}
+.chat-item[data-sel="true"] .marca{background:var(--acao);border-color:var(--acao);color:var(--sobre-acao)}
+.chat-item.modo-sel{grid-template-columns:18px 40px minmax(0,1fr) auto}
 @media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
   .app{grid-template-columns:minmax(0,1fr)}
@@ -463,6 +470,7 @@ if(!S.portfolio){ S.portfolio = [
   {id:uid(), tipo:'Serviço', nome:'Prospecção de clientes', resumo:'Lista de empresas do seu segmento e cidade, com contato, pronta para abordagem por WhatsApp e e-mail.', paraQuem:'Empresas que vendem para outras empresas.', itens:['Busca no Google Maps','Abordagem no LinkedIn e Instagram','Sequência de e-mails','Entrada direta no funil'], preco:'Sob consulta', prazo:'[Preencha]', ativo:true},
 ]; }
 if(!S.autoFunil) S.autoFunil = {ativo:true};
+if(!S.listas) S.listas = [];
 if(!S.reunioes){ const base=new Date(); base.setMinutes(0,0,0); const h=(d,hh)=>{const x=new Date(base); x.setDate(x.getDate()+d); x.setHours(hh); return x.toISOString();};
   S.reunioes=[
     {id:uid(), contato:'c2', titulo:'Demonstração ClikMe · Teixeira Imóveis', inicio:h(1,10), dur:30, convidados:['rafael@teixeiraimoveis.com.br'], meet:'meet.google.com/qkr-tmvb-xpa', lembrete:true, desc:'Mostrar integração do portal de imóveis com o funil.'},
@@ -613,6 +621,8 @@ const ATUALIZACOES = [
   {v:14, d:'28/11/2026', t:'Servidor ClikMe na Vercel: modo de conexão em que a chave da Evolution fica nas variáveis de ambiente, botão preto no rodapé com passo a passo e código da função. Documentação do rodapé numa sanfona fechada.'},
   {v:15, d:'28/11/2026', t:'WhatsApp Web assistido: fila de contatos com botão que abre a conversa no WhatsApp Web com a mensagem pronta, sem servidor.'},
   {v:16, d:'28/11/2026', t:'Projeto no GitHub (glauciapolicarpo/crm-clikme): CRM e Servidor ClikMe no mesmo repositório, prontos para importar na Vercel. O CRM encontra o servidor sozinho quando publicado junto.'},
+  {v:17, d:'28/11/2026', t:'Conversas puxa as conversas reais do WhatsApp conectado pela Evolution (findChats e findMessages), com sincronização a cada 20 s e botão Sincronizar. Contatos novos entram no funil.'},
+  {v:18, d:'28/11/2026', t:'Listas: selecione conversas e salve como lista com nome; listas aparecem em Disparos em massa. Listas enviadas por arquivo também ficam salvas.'},
 ];
 const GUIA = [
   {t:'Antes de começar: o que você precisa', c:`<ul>
@@ -643,6 +653,8 @@ const GUIA = [
     <li>Funil: 5 etapas (Novo contato, Qualificação, Proposta enviada, Negociação, Fechado), cartões arrastáveis e ficha do contato com etiquetas.</li>
     <li>Conversas: lista e chat, respostas rápidas, envio pela Evolution quando a instância está conectada.</li>
     <li>Disparos: público por etapa ou etiqueta, intervalo aleatório entre envios (15 a 45 s), lotes de 30 e pausa de 10 min entre lotes, registro de cada envio.</li>
+    <li>Conversas reais: <code>POST /chat/findChats/{instância}</code> lista as conversas e <code>POST /chat/findMessages/{instância}</code> com <code>{where:{key:{remoteJid}}}</code> traz as mensagens. Na Evolution, deixe ligado o salvamento de mensagens no banco (<code>DATABASE_SAVE_DATA_NEW_MESSAGE=true</code>). Grupos ficam de fora.</li>
+    <li>Listas: objeto <code>S.listas</code> com nome e ids dos contatos; criadas em Conversas (Selecionar) ou ao enviar um arquivo em Disparos.</li>
     <li>Agendamentos: data, hora, repetição (diária, semanal, mensal) e verificação a cada 15 s enquanto a página está aberta. No backend, trocar por uma rotina agendada (cron).</li>
     <li>Lista própria nos disparos: arquivo .xlsx (lido com SheetJS 0.18.5 do cdnjs) ou .csv/colado; o CRM detecta separador e colunas (nome, empresa, telefone, e-mail), valida números com 12 ou 13 dígitos (55 + DDD + número) e remove repetidos.</li>
     <li>WhatsApp Web assistido: links <code>https://wa.me/{número}?text={mensagem}</code>, um contato por vez, sem servidor.</li>
@@ -1093,7 +1105,7 @@ function portfolio(m){
 }
 
 /* ---------------- Conversas ---------------- */
-let convAtiva = null;
+let convAtiva = null; let selModo = false; const selecionadas = new Set(); let filtroLista = '';
 function abrirConversa(id){
   if(!S.conversas[id]) S.conversas[id] = {naoLidas:0, msgs:[]};
   convAtiva = id; salvar();
@@ -1108,17 +1120,24 @@ function conversas(m){
   <div class="chat">
     <div class="chat-lista">
       <div class="chat-busca"><input class="inp" id="cBusca" placeholder="Buscar conversa" aria-label="Buscar conversa"></div>
+      <div class="chat-ferr">
+        <select class="inp" id="cFiltroLista" aria-label="Filtrar por lista"><option value="">Todas as conversas</option>${S.listas.map(l=>`<option value="${l.id}" ${filtroLista===l.id?'selected':''}>${esc(l.nome)} (${l.ids.length})</option>`).join('')}</select>
+        <button class="btn mini" id="cSelModo" aria-pressed="${selModo}">${ic('check')}${selModo?'Concluir':'Selecionar'}</button>
+        ${S.evo.real && conectado ? `<button class="btn mini" id="cSync" title="Buscar conversas no WhatsApp conectado">${ic('setas')}Sincronizar</button>` : ''}
+      </div>
+      <div class="chat-ferr" id="cSelBar" ${selModo?'':'hidden'}><span class="peq num" id="cSelN">0 selecionadas</span><input class="inp" id="cListaNome" placeholder="Nome da lista" style="flex:1;min-width:120px;min-height:34px;font-size:13px"><button class="btn mini pri" id="cSalvaLista">Salvar lista</button></div>
+      <p class="peq suave" id="cSyncInfo" style="padding:4px 12px" ${S.evo.ultimaSync?'':'hidden'}>${S.evo.ultimaSync?'Sincronizado com o WhatsApp '+(rel(S.evo.ultimaSync)==='agora'?'agora':'há '+rel(S.evo.ultimaSync)):''}</p>
       <div class="chat-itens" id="cItens"></div>
     </div>
     <div class="chat-painel" id="cPainel"></div>
   </div>`;
   const lista = () => {
-    const q = ($('#cBusca').value||'').toLowerCase();
-    $('#cItens').innerHTML = ids.filter(id=>{const c=contato(id); return (c.nome+c.empresa).toLowerCase().includes(q);}).map(id=>{
+    const q = ($('#cBusca').value||'').toLowerCase(); const lf = S.listas.find(l=>l.id===filtroLista);
+    $('#cItens').innerHTML = ids.filter(id=>{const c=contato(id); return (c.nome+c.empresa).toLowerCase().includes(q) && (!lf || lf.ids.includes(id));}).map(id=>{
       const c=contato(id), cv=S.conversas[id], u=cv.msgs.at(-1);
-      return `<button class="chat-item" data-id="${id}" ${id===convAtiva?'aria-current="true"':''}><span class="av">${iniciais(c.nome)}</span><span style="min-width:0"><span class="n" style="display:block">${esc(c.nome)}</span><span class="u" style="display:block">${u?(u.de==='eu'?'Você: ':'')+esc(u.txt):esc(c.empresa)}</span></span><span class="h num">${u?rel(u.t):''}${cv.naoLidas?`<span class="badge cheio num">${cv.naoLidas}</span>`:''}</span></button>`;
+      return `<button class="chat-item ${selModo?'modo-sel':''}" data-id="${id}" ${id===convAtiva && !selModo?'aria-current="true"':''} ${selModo?`data-sel="${selecionadas.has(id)}" aria-pressed="${selecionadas.has(id)}"`:''}>${selModo?`<span class="marca">${selecionadas.has(id)?ic('check','ico'):''}</span>`:''}<span class="av">${iniciais(c.nome)}</span><span style="min-width:0"><span class="n" style="display:block">${esc(c.nome)}</span><span class="u" style="display:block">${u?(u.de==='eu'?'Você: ':'')+esc(u.txt):esc(c.empresa)}</span></span><span class="h num">${u?rel(u.t):''}${cv.naoLidas?`<span class="badge cheio num">${cv.naoLidas}</span>`:''}</span></button>`;
     }).join('') || '<p class="peq suave" style="padding:16px">Nenhuma conversa ainda. Abra uma pelo funil ou pela prospecção.</p>';
-    $$('.chat-item').forEach(b=>b.onclick=()=>{ convAtiva=b.dataset.id; painelChat(); lista(); });
+    $$('.chat-item').forEach(b=>b.onclick=()=>{ if(selModo){ const id=b.dataset.id; selecionadas.has(id)?selecionadas.delete(id):selecionadas.add(id); $('#cSelN').textContent=`${selecionadas.size} selecionada${selecionadas.size===1?'':'s'}`; lista(); return; } convAtiva=b.dataset.id; painelChat(); lista(); });
   };
   const painelChat = () => {
     const p = $('#cPainel');
@@ -1149,6 +1168,14 @@ function conversas(m){
     };
   };
   $('#cBusca').addEventListener('input', lista);
+  $('#cFiltroLista').onchange = e=>{ filtroLista=e.target.value; lista(); };
+  $('#cSelModo').onclick = ()=>{ selModo=!selModo; if(!selModo) selecionadas.clear(); render(); };
+  $('#cSalvaLista').onclick = ()=>{ if(!selecionadas.size){ toast('Atenção: toque nas conversas para escolher quem entra na lista.'); return; } const nome=$('#cListaNome').value.trim(); if(!nome){ toast('Erro: dê um nome para a lista.'); $('#cListaNome').focus(); return; }
+    const ex = S.listas.find(l=>l.nome.toLowerCase()===nome.toLowerCase());
+    if(ex){ ex.ids=[...new Set([...ex.ids, ...selecionadas])]; } else S.listas.push({id:'l'+uid(), nome, ids:[...selecionadas], criada:new Date().toISOString()});
+    logAtiv('disparo', `Lista “${nome}” ${ex?'atualizada':'criada'} com ${selecionadas.size} contatos`); salvar(); toast(ex?`Lista ${nome} atualizada. Use em Disparos em massa.`:`Lista ${nome} criada. Use em Disparos em massa.`); selModo=false; selecionadas.clear(); render(); };
+  if($('#cSync')) $('#cSync').onclick = async ()=>{ const b=$('#cSync'); b.disabled=true; b.innerHTML=ic('setas')+'Sincronizando…'; const r = await sincronizarWhats(); if(!document.body.contains(b)) return; b.disabled=false; b.innerHTML=ic('setas')+'Sincronizar'; if(r) render(); };
+  if(S.evo.real && conectado && (!S.evo.ultimaSync || Date.now()-new Date(S.evo.ultimaSync) > 60000)) sincronizarWhats(true).then(r=>{ if(r && view==='conversas') render(); });
   lista(); painelChat();
 }
 
@@ -1164,6 +1191,8 @@ function disparos(m){
         <div class="card-cab" style="margin:0"><h2>1. Quem recebe</h2><span class="badge dest num" id="dCont"></span></div>
         <div class="rotulo">Etapa do funil</div>
         <div class="linha-fl" id="dEtapas">${ETAPAS.map(e=>`<button class="chip" data-e="${e.id}" aria-pressed="${dispSel.etapas.has(e.id)}">${e.nome}</button>`).join('')}</div>
+        ${S.listas.length?`<div class="rotulo">Listas salvas</div>
+        <div class="linha-fl" id="dListas">${S.listas.map(l=>`<button class="chip" data-l="${l.id}" aria-pressed="${dispSel.listaId===l.id}">${esc(l.nome)} <span class="num suave">${l.ids.length}</span></button>`).join('')}<a class="btn link mini" href="#conversas">Criar lista em Conversas</a></div>`:`<p class="peq suave">Crie listas em Conversas (botão Selecionar) para usar aqui.</p>`}
         <div class="rotulo">Etiquetas</div>
         <div class="linha-fl" id="dTags">${tags.map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="${dispSel.tags.has(t)}">${esc(t)}</button>`).join('')}</div>
         <div class="importa">
@@ -1217,8 +1246,8 @@ function disparos(m){
   const atualizar = () => {
     const a = alvo();
     $('#dCont').textContent = a.length + (a.length===1?' contato':' contatos');
-    $('#dIdsInfo').innerHTML = dispSel.lista ? `Lista enviada: <span class="forte">${esc(dispSel.listaNome)}</span>. <button class="btn link mini" id="dLimpa">Usar filtros</button>` : dispSel.ids ? `Lista vinda da prospecção. <button class="btn link mini" id="dLimpa">Usar filtros</button>` : (dispSel.etapas.size||dispSel.tags.size ? '' : 'Sem filtros: todos os contatos com WhatsApp.');
-    $('#dLimpa') && ($('#dLimpa').onclick = ()=>{ dispSel.ids=null; dispSel.lista=null; atualizar(); });
+    $('#dIdsInfo').innerHTML = dispSel.listaId ? `Lista salva: <span class="forte">${esc(dispSel.listaNome)}</span>. <button class="btn link mini" id="dLimpa">Usar filtros</button>` : dispSel.lista ? `Lista enviada: <span class="forte">${esc(dispSel.listaNome)}</span>. <button class="btn link mini" id="dLimpa">Usar filtros</button>` : dispSel.ids ? `Lista vinda da prospecção. <button class="btn link mini" id="dLimpa">Usar filtros</button>` : (dispSel.etapas.size||dispSel.tags.size ? '' : 'Sem filtros: todos os contatos com WhatsApp.');
+    $('#dLimpa') && ($('#dLimpa').onclick = ()=>{ dispSel={etapas:new Set(), tags:new Set(), ids:null}; $$('#dListas [data-l]').forEach(x=>x.setAttribute('aria-pressed','false')); atualizar(); });
     $('#dLista').innerHTML = a.map(c=>`<tr><td><span class="nome">${esc(c.nome)}</span></td><td>${esc(c.empresa)}</td><td class="num">${esc(c.tel)}</td></tr>`).join('') || '<tr><td>Nenhum contato com esses filtros.</td></tr>';
     const c0 = a[0]; const txt = $('#dMsg').value;
     $('#dPrev').innerHTML = txt.trim() ? `<div class="msg eu" style="max-width:100%">${esc(preencher(txt, c0 || {nome:'Cliente', empresa:'Sua Empresa', tel:''}))}<span class="hr num">${hora()}</span></div>` : '<span class="peq suave">Escreva a mensagem para ver a prévia.</span>';
@@ -1228,6 +1257,7 @@ function disparos(m){
     $('#dEstim').innerHTML = `Tempo estimado: <span class="forte num">${seg<60?Math.round(seg)+' s':Math.round(seg/60)+' min'}</span> para ${a.length} envios.`;
   };
   $$('#dEtapas .chip').forEach(b=>b.onclick=()=>{ dispSel.ids=null; dispSel.etapas.has(b.dataset.e)?dispSel.etapas.delete(b.dataset.e):dispSel.etapas.add(b.dataset.e); b.setAttribute('aria-pressed', dispSel.etapas.has(b.dataset.e)); atualizar(); });
+  $$('#dListas [data-l]').forEach(b=>b.onclick=()=>{ const l=S.listas.find(x=>x.id===b.dataset.l); if(dispSel.listaId===l.id){ dispSel={etapas:new Set(), tags:new Set(), ids:null}; } else { dispSel={etapas:new Set(), tags:new Set(), ids:[...l.ids], listaId:l.id, listaNome:l.nome}; } $$('#dListas [data-l]').forEach(x=>x.setAttribute('aria-pressed', x.dataset.l===dispSel.listaId)); $$('#dEtapas .chip, #dTags .chip').forEach(x=>x.setAttribute('aria-pressed','false')); atualizar(); });
   $$('#dTags .chip').forEach(b=>b.onclick=()=>{ dispSel.ids=null; dispSel.tags.has(b.dataset.t)?dispSel.tags.delete(b.dataset.t):dispSel.tags.add(b.dataset.t); b.setAttribute('aria-pressed', dispSel.tags.has(b.dataset.t)); atualizar(); });
   $$('.var-btn').forEach(b=>b.onclick=()=>{ const t=$('#dMsg'); const p=t.selectionStart??t.value.length; t.value=t.value.slice(0,p)+b.dataset.v+t.value.slice(p); t.focus(); atualizar(); });
   let importada = null;
@@ -1238,7 +1268,7 @@ function disparos(m){
   $('#dUsar').onclick = ()=>{ if(!importada){ toast('Atenção: escolha um arquivo ou cole a lista.'); return; } const r=normalizarLista(importada.linhas); if(!r.ok.length){ toast('Erro: nenhum número de WhatsApp válido na lista. Confira a coluna de telefone.'); return; }
     const etiqueta = 'lista-'+importada.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30);
     let lista;
-    if($('#dSalvaCRM').checked){ lista = r.ok.map(x=>{ const ex=S.contatos.find(c=>numeroWhats(c.tel)===numeroWhats(x.tel)); if(ex){ if(!ex.tags.includes(etiqueta)) ex.tags.push(etiqueta); return ex; } const c={id:'c'+uid(), nome:x.nome, empresa:x.empresa||x.nome, tel:x.tel, email:x.email, etapa:'novo', valor:0, tags:[etiqueta], origem:'Lista importada · '+importada.nome}; S.contatos.push(c); return c; }); logAtiv('disparo', `Lista “${importada.nome}” importada: ${lista.length} contatos`); salvar(); }
+    if($('#dSalvaCRM').checked){ lista = r.ok.map(x=>{ const ex=S.contatos.find(c=>numeroWhats(c.tel)===numeroWhats(x.tel)); if(ex){ if(!ex.tags.includes(etiqueta)) ex.tags.push(etiqueta); return ex; } const c={id:'c'+uid(), nome:x.nome, empresa:x.empresa||x.nome, tel:x.tel, email:x.email, etapa:'novo', valor:0, tags:[etiqueta], origem:'Lista importada · '+importada.nome}; S.contatos.push(c); return c; }); const lsv = {id:'l'+uid(), nome:importada.nome, ids:lista.map(c=>c.id), criada:new Date().toISOString()}; S.listas.push(lsv); logAtiv('disparo', `Lista “${importada.nome}” importada: ${lista.length} contatos`); salvar(); dispSel={etapas:new Set(), tags:new Set(), ids:lsv.ids.slice(), listaId:lsv.id, listaNome:lsv.nome}; toast(`Lista ${importada.nome} salva com ${lista.length} contatos`); atualizar(); return; }
     else lista = r.ok.map((x,i)=>({id:'tmp'+i+uid(), nome:x.nome, empresa:x.empresa||x.nome, tel:x.tel, email:x.email, etapa:'novo', valor:0, tags:[], origem:'Lista temporária'}));
     dispSel = {etapas:new Set(), tags:new Set(), ids:null, lista, listaNome:importada.nome};
     $$('#dEtapas .chip, #dTags .chip').forEach(b=>b.setAttribute('aria-pressed','false'));
@@ -1278,6 +1308,39 @@ function disparos(m){
   };
   atualizar();
 }
+
+/* ---------------- Sincronizar conversas do WhatsApp (Evolution) ---------------- */
+function textoMensagem(m){ const g=m.message||{}; return g.conversation || g.extendedTextMessage?.text || g.imageMessage?.caption && ('[imagem] '+g.imageMessage.caption) || (g.imageMessage && '[imagem]') || g.videoMessage?.caption && ('[vídeo] '+g.videoMessage.caption) || (g.videoMessage && '[vídeo]') || (g.audioMessage && '[áudio]') || (g.documentMessage && '[documento] '+(g.documentMessage.fileName||'')) || (g.stickerMessage && '[figurinha]') || (g.locationMessage && '[localização]') || (g.contactMessage && '[contato]') || ''; }
+async function sincronizarWhats(silencioso){
+  const inst = encodeURIComponent(S.evo.instancia);
+  let chats;
+  try{ chats = await evo('/chat/findChats/'+inst, 'POST', {}); }catch(err){ if(!silencioso) toast('Não foi possível buscar as conversas: '+msgErroEvo(err)); return false; }
+  if(!Array.isArray(chats)) chats = chats?.chats || chats?.records || [];
+  chats = chats.filter(c=>{ const j=c.remoteJid||c.id||''; return /@s\.whatsapp\.net$/.test(j); })
+    .sort((a,b)=>(new Date(b.updatedAt||0)-new Date(a.updatedAt||0))).slice(0,40);
+  let novos=0, msgsNovas=0;
+  for(const ch of chats){
+    const jid = ch.remoteJid||ch.id; const num = jid.split('@')[0];
+    let c = S.contatos.find(x=>numeroWhats(x.tel)===num);
+    if(!c){ const nome = ch.pushName || ch.name || ('+'+num); c={id:'c'+uid(), nome, empresa:nome, tel:'+'+num, email:'', etapa:'novo', valor:0, tags:['whatsapp'], origem:'WhatsApp'}; S.contatos.push(c); novos++; }
+    let res; try{ res = await evo('/chat/findMessages/'+inst, 'POST', {where:{key:{remoteJid:jid}}, limit:40}); }catch(_){ continue; }
+    let regs = Array.isArray(res) ? res : (res?.messages?.records || res?.records || res?.messages || []);
+    if(!Array.isArray(regs)) regs=[];
+    const cv = S.conversas[c.id] || (S.conversas[c.id] = {naoLidas:0, msgs:[]});
+    const vistos = new Set(cv.msgs.map(m=>m.wid).filter(Boolean));
+    const novas = regs.map(m=>({wid:m.key?.id||m.id, de:m.key?.fromMe?'eu':'ele', txt:textoMensagem(m), t:new Date((+m.messageTimestamp||0)*1000 || Date.now()).toISOString()}))
+      .filter(m=>m.wid && m.txt && !vistos.has(m.wid));
+    if(novas.length){
+      // substitui mensagens iguais criadas pelo CRM ao enviar, para não duplicar
+      for(const n of novas){ const i = cv.msgs.findIndex(m=>!m.wid && m.de===n.de && m.txt===n.txt); if(i>=0) cv.msgs[i].wid=n.wid; else { cv.msgs.push(n); msgsNovas++; if(n.de==='ele' && convAtiva!==c.id) cv.naoLidas++; } }
+      cv.msgs.sort((a,b)=>new Date(a.t)-new Date(b.t)); cv.msgs = cv.msgs.slice(-200);
+    }
+  }
+  S.evo.ultimaSync = new Date().toISOString(); salvar(); renderNav();
+  if(!silencioso || msgsNovas) toast(`WhatsApp sincronizado: ${chats.length} conversas${msgsNovas?`, ${msgsNovas} mensagens novas`:''}${novos?`, ${novos} contato${novos>1?'s novos':' novo'}`:''}`);
+  return true;
+}
+setInterval(()=>{ if(view==='conversas' && S.evo.real && S.evo.status==='conectado' && document.visibilityState==='visible') sincronizarWhats(true).then(r=>{ if(r && view==='conversas' && !selModo && !($('#cTxt') && $('#cTxt').value)) render(); }); }, 20000);
 
 /* ---------------- Importar lista de contatos ---------------- */
 function lerTextoLista(t){
