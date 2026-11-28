@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Servidor ClikMe</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400&family=Manrope:wght@600&family=Newsreader&display=swap">
+<style>
+:root{--fundo:#07090c;--el:#0e1218;--texto:#eaf4ff;--corpo:#a9b7c6;--suave:#8593a3;--acao:#38b6ff;--linha:rgb(210 230 255/.14)}
+*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--corpo);font:16px/1.62 'DM Sans',Arial,sans-serif;padding:48px max(16px,env(safe-area-inset-left))}
+main{max-width:720px;margin:0 auto;display:grid;gap:24px}
+.eb{font:600 11px/1 Manrope,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--suave)}
+h1{font:400 40px/1.1 Newsreader,Georgia,serif;color:var(--texto);margin:8px 0 0}h1 em{color:#6fd0ff}
+.card{background:var(--el);border:1px solid var(--linha);border-radius:10px;padding:24px}
+code{font:13px ui-monospace,Menlo,monospace;color:var(--texto);background:#131a23;padding:1px 6px;border-radius:4px}
+ol{margin:0;padding-left:20px;display:grid;gap:8px}#st{font:600 15px Manrope,Arial,sans-serif;color:var(--texto)}
+</style></head><body><main>
+<div><div class="eb">ClikMe CRM</div><h1>Servidor <em>ClikMe</em></h1></div>
+<div class="card"><div class="eb">Situação</div><p id="st">Verificando…</p></div>
+<div class="card"><div class="eb">Como configurar</div><ol>
+<li>Na Vercel, abra este projeto e vá em Settings, Environment Variables.</li>
+<li>Crie <code>EVOLUTION_URL</code> (endereço da sua Evolution API), <code>EVOLUTION_API_KEY</code> (chave global) e <code>CRM_SENHA</code> (senha que a equipe vai usar no CRM).</li>
+<li>Opcional: <code>CRM_ORIGEM</code> com o endereço de onde o CRM é aberto, para só ele poder chamar este servidor.</li>
+<li>Faça um novo deploy (Deployments, Redeploy) para as variáveis valerem.</li>
+<li>No CRM, em Conexão Evolution, escolha "Servidor ClikMe (Vercel)", cole o endereço deste site e a senha da equipe.</li>
+</ol></div>
+<p style="font-size:14px;color:var(--suave)">A chave da Evolution fica só aqui no servidor e nunca é enviada ao navegador.</p>
+</main><script>
+fetch('/api/evo').then(r=>r.json()).then(j=>{document.getElementById('st').textContent=j.configurado?'Configurado. O CRM já pode se conectar.':'Falta configurar as variáveis de ambiente (veja abaixo).';}).catch(()=>{document.getElementById('st').textContent='Não foi possível verificar agora.';});
+</script></body></html>
