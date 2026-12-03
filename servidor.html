@@ -17,6 +17,7 @@ ol{margin:0;padding-left:20px;display:grid;gap:8px}#st{font:600 15px Manrope,Ari
 <div class="card"><div class="eb">Como configurar</div><ol>
 <li>Na Vercel, abra este projeto e vá em Settings, Environment Variables.</li>
 <li>Crie <code>EVOLUTION_URL</code> (endereço da sua Evolution API), <code>EVOLUTION_API_KEY</code> (chave global) e <code>CRM_SENHA</code> (senha que a equipe vai usar no CRM).</li>
+<li>API oficial pela dispara.dev: <code>DISPARA_KEY</code> e <code>DISPARA_WEBHOOK_TOKEN</code>, e um banco Upstash Redis conectado em Storage.</li>
 <li>Opcional: <code>CRM_ORIGEM</code> com o endereço de onde o CRM é aberto, para só ele poder chamar este servidor.</li>
 <li>Faça um novo deploy (Deployments, Redeploy) para as variáveis valerem.</li>
 <li>No CRM, em Conexão Evolution, escolha "Servidor ClikMe (Vercel)", cole o endereço deste site e a senha da equipe.</li>

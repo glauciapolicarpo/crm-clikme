@@ -191,8 +191,8 @@ input[type=checkbox]{accent-color:var(--acao);width:16px;height:16px}
 pre.cod{margin:0;background:var(--fundo);border:var(--traco-hairline) solid var(--linha);border-radius:var(--raio-botao);padding:var(--esp-3);font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:12.5px;line-height:1.6;color:var(--texto-corpo);overflow-x:auto;white-space:pre}
 pre.cod b{color:var(--destaque-texto);font-weight:400}
 .passos{display:grid;gap:var(--esp-2);counter-reset:p;margin:0;padding:0;list-style:none}
-.passos li{counter-increment:p;display:grid;grid-template-columns:24px 1fr;gap:var(--esp-2);font-size:14px}
-.passos li::before{content:counter(p);width:22px;height:22px;border-radius:50%;border:var(--traco-hairline) solid var(--linha-controle);display:grid;place-items:center;font-size:12px;font-family:var(--font-marca);font-weight:600;color:var(--texto)}
+.passos li{counter-increment:p;display:block;position:relative;padding-left:32px;min-height:22px;font-size:14px}
+.passos li::before{position:absolute;left:0;top:0;content:counter(p);width:22px;height:22px;border-radius:50%;border:var(--traco-hairline) solid var(--linha-controle);display:grid;place-items:center;font-size:12px;font-family:var(--font-marca);font-weight:600;color:var(--texto)}
 
 /* ---------- Disparo ---------- */
 .bolha-prev{background:var(--fundo);border:var(--traco-hairline) solid var(--linha);border-radius:var(--raio-md);padding:var(--esp-4);display:flex;flex-direction:column;gap:var(--esp-2);min-height:160px}
@@ -284,6 +284,13 @@ pre.cod b{color:var(--destaque-texto);font-weight:400}
 .chat-item .marca{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--linha-controle);display:grid;place-items:center;flex:none}
 .chat-item[data-sel="true"] .marca{background:var(--acao);border-color:var(--acao);color:var(--sobre-acao)}
 .chat-item.modo-sel{grid-template-columns:18px 40px minmax(0,1fr) auto}
+.port-destaque{border-color:var(--acao);background:var(--fundo-elevado);box-shadow:var(--brilho-acao);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--esp-6);margin-bottom:var(--esp-5);padding:var(--esp-6)}
+.port-destaque h2{font-family:var(--font-titulo);font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.015em}
+.planos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--esp-3);align-content:start}
+.plano{border:var(--traco-hairline) solid var(--linha);border-radius:var(--raio-md);padding:var(--esp-4);display:grid;gap:6px;background:var(--fundo-sutil);min-width:0}
+.plano.rec{border-color:var(--acao)}
+.plano .pv{font-family:var(--font-titulo);font-size:26px;line-height:1.1;color:var(--texto)}
+@media (max-width:900px){.port-destaque{grid-template-columns:minmax(0,1fr);padding:var(--esp-5)}.planos{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
   .app{grid-template-columns:minmax(0,1fr)}
@@ -470,6 +477,9 @@ if(!S.portfolio){ S.portfolio = [
   {id:uid(), tipo:'Serviço', nome:'Prospecção de clientes', resumo:'Lista de empresas do seu segmento e cidade, com contato, pronta para abordagem por WhatsApp e e-mail.', paraQuem:'Empresas que vendem para outras empresas.', itens:['Busca no Google Maps','Abordagem no LinkedIn e Instagram','Sequência de e-mails','Entrada direta no funil'], preco:'Sob consulta', prazo:'[Preencha]', ativo:true},
 ]; }
 if(!S.autoFunil) S.autoFunil = {ativo:true};
+if(S.portfolio && !S.portfolio.some(p=>p.id==='time-marketing')) S.portfolio.unshift({id:'time-marketing', destaque:true, tipo:'Produto', nome:'ClikMe Time de Marketing', resumo:'Um time de marketing completo com agentes de IA. Eles planejam, criam, publicam e medem com a identidade e o tom de voz da sua marca, e você aprova o que vai ao ar.', paraQuem:'Negócios que precisam aparecer todo dia sem montar um departamento, e agências que querem atender mais marcas sem contratar no mesmo ritmo.', itens:['8 agentes: estrategista, social media, designer, redatora, web designer, editora de vídeo, gestora de tráfego e analista de dados','Um cérebro que coordena o time e escolhe o modelo de IA de cada tarefa','Arquivos da marca, pesquisa web, rotinas programadas e fluxos inteligentes','Publica no Instagram, Facebook e YouTube; cria no Canva; usa IA de voz, Meta Ads e Google Ads'], preco:'A partir de R$ 297/mês', prazo:'Começa no mesmo dia', link:'https://claude.ai/artifact/8hjwTvMywqQG5Ffyy7xpVz', planos:[{nome:'Essencial', preco:'R$ 297/mês', creditos:'1.500 créditos/mês', inclui:'Estrategista, social media e designer · 1 marca, 1 usuário'},{nome:'Crescimento', preco:'R$ 597/mês', creditos:'4.000 créditos/mês', inclui:'Tudo do Essencial + redatora, web designer e editora de vídeo · 1 marca, 3 usuários', recomendado:true},{nome:'Performance', preco:'R$ 997/mês', creditos:'10.000 créditos/mês', inclui:'Tudo do Crescimento + gestora de tráfego e analista de dados · 2 marcas, 5 usuários'},{nome:'Agência', preco:'R$ 1.997/mês', creditos:'30.000 créditos/mês', inclui:'Time completo e agentes sob medida · até 10 marcas, usuários ilimitados'}], nota:'Valores, créditos e limites são uma proposta inicial para validação. Plano anual com 2 meses grátis.', ativo:true});
+if(!S.dispara) S.dispara = {phoneId:'', wabaId:'', cursor:0, templates:[], ok:false};
+if(!S.provedor) S.provedor = 'evolution';
 if(!S.listas) S.listas = [];
 if(!S.reunioes){ const base=new Date(); base.setMinutes(0,0,0); const h=(d,hh)=>{const x=new Date(base); x.setDate(x.getDate()+d); x.setHours(hh); return x.toISOString();};
   S.reunioes=[
@@ -559,7 +569,7 @@ const VIEWS = [
   {id:'disparos', nome:'Disparos em massa', i:'disparo', g:'WhatsApp'},
   {id:'agenda', nome:'Agendamentos', i:'agenda', g:'WhatsApp'},
   {id:'conexao', nome:'Conexão Evolution', i:'conexao', g:'WhatsApp'},
-  {id:'meta', nome:'API Meta', i:'oficial', g:'WhatsApp', breve:true},
+  {id:'meta', nome:'API oficial · Dispara', i:'oficial', g:'WhatsApp'},
   {id:'waweb', nome:'WhatsApp Web', i:'conversa', g:'WhatsApp'},
   {id:'prospeccao', nome:'Prospecção Maps', i:'mapa', g:'Captação'},
   {id:'social', nome:'LinkedIn e Instagram', i:'social', g:'Captação'},
@@ -575,10 +585,10 @@ function renderNav(){
     h+=`<a href="#${v.id}" ${v.id===view?'aria-current="page"':''}>${ic(v.i)}<span>${v.nome}</span>${cont}</a>`;
   }
   $('#nav').innerHTML = h;
-  const st = S.evo.status;
+  const st = S.provedor==='dispara' ? (S.dispara.ok?'conectado':'desconectado') : S.evo.status;
   $('#sideStatus').innerHTML = `<span class="eyebrow" style="letter-spacing:.16em">WhatsApp</span>
     <span class="forte" style="display:flex;align-items:center;gap:8px"><span class="ponto ${st==='conectado'?'':st==='aguardando'?'pulsa':'oco'}" style="color:${st==='conectado'?'var(--acao)':'var(--texto-suave)'}"></span>${st==='conectado'?'Conectado':st==='aguardando'?'Aguardando leitura':'Desconectado'}</span>
-    <span class="suave">${st==='conectado'?esc(S.evo.numero):'Instância '+esc(S.evo.instancia)}</span>`;
+    <span class="suave">${S.provedor==='dispara'?'API oficial · Dispara':(st==='conectado'?esc(S.evo.numero):'Instância '+esc(S.evo.instancia))}</span>`;
 }
 function ir(){
   const h = location.hash.slice(1);
@@ -623,6 +633,8 @@ const ATUALIZACOES = [
   {v:16, d:'28/11/2026', t:'Projeto no GitHub (glauciapolicarpo/crm-clikme): CRM e Servidor ClikMe no mesmo repositório, prontos para importar na Vercel. O CRM encontra o servidor sozinho quando publicado junto.'},
   {v:17, d:'28/11/2026', t:'Conversas puxa as conversas reais do WhatsApp conectado pela Evolution (findChats e findMessages), com sincronização a cada 20 s e botão Sincronizar. Contatos novos entram no funil.'},
   {v:18, d:'28/11/2026', t:'Listas: selecione conversas e salve como lista com nome; listas aparecem em Disparos em massa. Listas enviadas por arquivo também ficam salvas.'},
+  {v:19, d:'03/12/2026', t:'API oficial pela Dispara (dispara.dev): escolha de provedor, envio de texto dentro da janela de 24 h, disparos com templates aprovados e variáveis, criação de templates, status de entrega e conversas recebidas por webhook no Servidor ClikMe.'},
+  {v:20, d:'03/12/2026', t:'Portfólio: ClikMe Time de Marketing em destaque no topo, com os quatro planos, página do produto, apresentação e texto para WhatsApp.'},
 ];
 const GUIA = [
   {t:'Antes de começar: o que você precisa', c:`<ul>
@@ -679,9 +691,11 @@ const GUIA = [
     <li>Prompt: nome do agente, tom de voz, regras, base, dados do contato e as últimas 14 mensagens. Resposta em JSON: <code>{"resposta", "transferir", "motivo"}</code>.</li>
     <li>Modos: sugestão (a equipe envia) e automático (responde a cada mensagem do cliente). Se <code>transferir</code> vier verdadeiro, o agente desliga na conversa.</li>
     <li>No claude.ai a página usa o Claude da conta de quem está vendo. No produto, chamar a API da Anthropic pelo backend, a cada mensagem recebida no webhook.</li></ul>`},
-  {t:'API oficial da Meta (próxima etapa)', c:`<ul>
-    <li>Dados: ID da conta WhatsApp Business, ID do número, token permanente de usuário do sistema e token de verificação do webhook.</li>
-    <li>Envio: <code>POST graph.facebook.com/{versão}/{id-do-número}/messages</code>. Primeiro contato só com modelo aprovado; texto livre por 24 h após a última mensagem do cliente.</li></ul>`},
+  {t:'API oficial do WhatsApp pela Dispara', c:`<ul>
+    <li>A dispara.dev segue o formato da WhatsApp Cloud API da Meta. URL base <code>https://api.dispara.dev/v1</code>, cabeçalho <code>Authorization: Bearer</code> com a chave do número.</li>
+    <li>Servidor ClikMe: <code>api/dispara.js</code> repassa os pedidos com a chave <code>DISPARA_KEY</code>; <code>api/dispara-webhook.js</code> recebe os webhooks (protegido por <code>DISPARA_WEBHOOK_TOKEN</code>) e guarda no Upstash Redis; <code>api/dispara-eventos.js</code> entrega ao CRM o que chegou.</li>
+    <li>Envio: texto em <code>POST /{PHONE_NUMBER_ID}/messages</code> só até 24 h depois da última mensagem do cliente; fora disso, template aprovado. Templates em <code>GET</code> e <code>POST /{WABA_ID}/message_templates</code>.</li>
+    <li>Webhooks tratados: <code>messages</code> (mensagens e status), <code>smb_message_echoes</code> (respostas pelo celular), <code>history</code> e <code>smb_app_state_sync</code> (histórico e contatos em coexistência).</li></ul>`},
   {t:'Backend recomendado para a equipe', c:`<ul>
     <li>Tabelas: contatos, conversas, mensagens, campanhas, envios, agendamentos, reuniões, base_conhecimento, integrações.</li>
     <li>Servidor ClikMe na Vercel: função <code>api/evo.js</code> que recebe <code>/api/evo?path=/instance/...</code>, confere o cabeçalho <code>x-crm-senha</code> com <code>CRM_SENHA</code>, só aceita rotas da Evolution e acrescenta a <code>EVOLUTION_API_KEY</code>. O código completo está no botão preto do rodapé.</li>
@@ -1042,8 +1056,8 @@ async function analisarFunil(ids){
 }
 
 /* ---------------- Portfólio de negócios ---------------- */
-function portfolioTexto(){ return (S.portfolio||[]).filter(p=>p.ativo).map(p=>`- ${p.nome} (${p.tipo}): ${p.resumo} Para quem: ${p.paraQuem} Inclui: ${p.itens.join('; ')}. Preço: ${/\[|consulta/i.test(p.preco)?'sob consulta, não informe valor':p.preco}. Prazo: ${/\[/.test(p.prazo)?'não informado':p.prazo}.`).join('\n') || '(vazio)'; }
-function textoWhats(p){ return `*${p.nome}*\n${p.resumo}\n\nPara quem: ${p.paraQuem}\n\nInclui:\n${p.itens.map(i=>'• '+i).join('\n')}${/\[/.test(p.preco)?'':`\n\nInvestimento: ${p.preco}`}${/\[/.test(p.prazo)?'':`\nPrazo: ${p.prazo}`}`; }
+function portfolioTexto(){ return (S.portfolio||[]).filter(p=>p.ativo).map(p=>`- ${p.nome} (${p.tipo}): ${p.resumo} Para quem: ${p.paraQuem} Inclui: ${p.itens.join('; ')}. Preço: ${/\[|consulta/i.test(p.preco)?'sob consulta, não informe valor':p.preco}.${p.planos&&p.planos.length?' Planos: '+p.planos.map(pl=>`${pl.nome} ${pl.preco} (${pl.creditos}; ${pl.inclui})`).join(' | ')+'.':''}${p.nota?' Observação: '+p.nota:''} Prazo: ${/\[/.test(p.prazo)?'não informado':p.prazo}.`).join('\n') || '(vazio)'; }
+function textoWhats(p){ return `*${p.nome}*\n${p.resumo}\n\nPara quem: ${p.paraQuem}\n\nInclui:\n${p.itens.map(i=>'• '+i).join('\n')}${p.planos&&p.planos.length?`\n\n*Planos*\n${p.planos.map(pl=>`• ${pl.nome}: ${pl.preco} (${pl.creditos})`).join('\n')}`:(/\[/.test(p.preco)?'':`\n\nInvestimento: ${p.preco}`)}${p.prazo && !/\[/.test(p.prazo)?`\nPrazo: ${p.prazo}`:''}${p.link && /^https:/.test(p.link)?`\n\nConheça: ${p.link}`:''}`; }
 function gavetaItem(id){
   const p = id ? S.portfolio.find(x=>x.id===id) : {tipo:'Serviço', nome:'', resumo:'', paraQuem:'', itens:[], preco:'Sob consulta', prazo:'', ativo:true};
   gaveta(id?'Editar item':'Novo item do portfólio', `
@@ -1055,10 +1069,12 @@ function gavetaItem(id){
     <div class="campo"><label for="pItens">O que inclui</label><textarea class="inp" id="pItens" style="min-height:110px">${esc(p.itens.join('\n'))}</textarea><span class="dica">Um item por linha.</span></div>
     <div class="grade g2"><div class="campo"><label for="pPreco">Preço</label><input class="inp" id="pPreco" value="${esc(p.preco)}" placeholder="R$ 497/mês ou Sob consulta"></div>
     <div class="campo"><label for="pPrazo">Prazo de entrega</label><input class="inp" id="pPrazo" value="${esc(p.prazo)}" placeholder="15 dias"></div></div>
+    <div class="grade g2"><div class="campo"><label for="pDest">Destaque</label><select class="inp" id="pDest"><option value="0" ${p.destaque?'':'selected'}>Não</option><option value="1" ${p.destaque?'selected':''}>Sim, no topo do portfólio</option></select></div>
+    <div class="campo"><label for="pLink">Página do produto</label><input class="inp" id="pLink" value="${esc(p.link||'')}" placeholder="https://"></div></div>
     <p class="peq suave">O agente de IA usa o portfólio nas respostas. Com o preço "Sob consulta" ele não informa valor.</p>
     <div class="linha-fl"><button class="btn pri" id="pSalvar">${ic('check')}Salvar item</button>${id?`<button class="btn link" id="pDel">${ic('lixo')}Excluir</button>`:''}</div>`,
   (g, fechar)=>{
-    $('#pSalvar',g).onclick = ()=>{ const d={tipo:$('#pTipo',g).value, ativo:$('#pAtivo',g).value==='1', nome:$('#pNome',g).value.trim(), resumo:$('#pRes',g).value.trim(), paraQuem:$('#pPara',g).value.trim(), itens:$('#pItens',g).value.split('\n').map(x=>x.trim()).filter(Boolean), preco:$('#pPreco',g).value.trim()||'Sob consulta', prazo:$('#pPrazo',g).value.trim()};
+    $('#pSalvar',g).onclick = ()=>{ const d={tipo:$('#pTipo',g).value, ativo:$('#pAtivo',g).value==='1', nome:$('#pNome',g).value.trim(), resumo:$('#pRes',g).value.trim(), paraQuem:$('#pPara',g).value.trim(), itens:$('#pItens',g).value.split('\n').map(x=>x.trim()).filter(Boolean), preco:$('#pPreco',g).value.trim()||'Sob consulta', prazo:$('#pPrazo',g).value.trim(), destaque:$('#pDest',g).value==='1', link:/^https:\/\//.test($('#pLink',g).value.trim())?$('#pLink',g).value.trim():''};
       if(!d.nome){ toast('Erro: dê um nome ao item.'); return; }
       if(id) Object.assign(p,d); else S.portfolio.push({id:uid(), ...d}); salvar(); fechar(); render(); toast('Portfólio atualizado'); };
     if(id) $('#pDel',g).onclick = e=>{ if(!e.currentTarget.dataset.conf){ e.currentTarget.dataset.conf='1'; e.currentTarget.innerHTML=ic('lixo')+'Confirmar exclusão'; return; } S.portfolio=S.portfolio.filter(x=>x.id!==id); salvar(); fechar(); render(); toast('Item excluído'); };
@@ -1077,6 +1093,7 @@ function apresentar(ini=0){
       <div class="apres-corpo"><span class="eyebrow">${esc(p.tipo)} · ${i+1} de ${itens.length}</span><h2 class="forte" style="margin:0;color:var(--texto)">${esc(p.nome)}</h2><p class="lead">${esc(p.resumo)}</p>
         ${p.paraQuem?`<p class="peq"><span class="forte">Para quem:</span> ${esc(p.paraQuem)}</p>`:''}
         <ul>${p.itens.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+        ${p.planos&&p.planos.length?`<div class="planos" style="width:100%;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">${p.planos.map(pl=>`<div class="plano ${pl.recomendado?'rec':''}"><span class="forte">${esc(pl.nome)}</span><span class="pv">${esc(pl.preco)}</span><span class="peq suave">${esc(pl.creditos||'')}</span></div>`).join('')}</div>`:''}
         <div class="linha-fl" style="gap:var(--esp-5)">${/\[/.test(p.preco)?'':`<div><div class="eyebrow">Investimento</div><div class="preco" style="font-family:var(--font-titulo);font-size:32px;color:var(--texto)">${esc(p.preco)}</div></div>`}${p.prazo && !/\[/.test(p.prazo)?`<div><div class="eyebrow">Prazo</div><div style="font-family:var(--font-titulo);font-size:32px;color:var(--texto)">${esc(p.prazo)}</div></div>`:''}</div></div>
       <div class="apres-rodape"><span class="peq suave">Setas do teclado para navegar · Esc para sair</span><div class="linha-fl"><button class="btn" id="apAnt">Anterior</button><button class="btn pri" id="apProx">Próximo ${ic('seta')}</button></div></div></div>`;
     $('#apFechar').onclick=fechar; $('#apAnt').onclick=()=>ir_(-1); $('#apProx').onclick=()=>ir_(1); $('#apProx').focus(); };
@@ -1086,7 +1103,21 @@ function portfolio(m){
   const it = S.portfolio;
   m.innerHTML = topo('Portfólio de negócios', 'Nossos <em>serviços</em> e produtos', `<button class="btn" id="pApres">${ic('seta')}Apresentar</button><button class="btn pri" id="pNovo">${ic('mais')}Novo item</button>`) + `
   <p class="peq suave" style="margin-bottom:var(--esp-4)">Cadastre exatamente o que a ClikMe oferece. O portfólio vira apresentação em tela cheia, mensagem pronta para o WhatsApp e fonte de respostas do agente de IA. Troque os trechos entre colchetes pelas informações reais.</p>
-  ${it.length ? `<div class="port-grade">${it.map((p,i)=>`<article class="card port" style="${p.ativo?'':'opacity:.6'}">
+  ${it.filter(p=>p.destaque && p.ativo).map(p=>{ const i=it.indexOf(p); return `<article class="card port-destaque" aria-label="Produto em destaque">
+      <div class="pilha" style="gap:var(--esp-3);align-content:start">
+        <div class="linha-fl" style="justify-content:space-between"><span class="badge cheio">${ic('estrela','ico')}Destaque · ${esc(p.tipo)}</span><button class="btn mini" data-ed="${p.id}">Editar</button></div>
+        <h2>${esc(p.nome)}</h2><p>${esc(p.resumo)}</p>
+        ${p.paraQuem?`<p class="peq suave"><span class="forte">Para quem:</span> ${esc(p.paraQuem)}</p>`:''}
+        <ul class="peq" style="margin:0;padding-left:18px;display:grid;gap:4px">${p.itens.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+        <div class="linha-fl">${p.link && /^https:\/\//.test(p.link)?`<a class="btn pri" href="${esc(p.link)}" target="_blank" rel="noopener">${ic('site')}Abrir página do produto</a>`:''}<button class="btn" data-ap="${i}">${ic('seta')}Apresentar</button><button class="btn mini" data-cp="${p.id}">${ic('copiar')}Copiar para WhatsApp</button><button class="btn mini" data-env="${p.id}">${ic('conversa')}Enviar numa conversa</button></div>
+      </div>
+      <div class="pilha" style="gap:var(--esp-3);align-content:start">
+        <span class="eyebrow">Planos</span>
+        ${p.planos&&p.planos.length?`<div class="planos">${p.planos.map(pl=>`<div class="plano ${pl.recomendado?'rec':''}"><div class="linha-fl" style="justify-content:space-between"><span class="forte" style="font-family:var(--font-marca)">${esc(pl.nome)}</span>${pl.recomendado?'<span class="badge dest">Mais indicado</span>':''}</div><span class="pv num">${esc(pl.preco)}</span><span class="peq suave num">${esc(pl.creditos||'')}</span><span class="peq">${esc(pl.inclui||'')}</span></div>`).join('')}</div>`:`<div class="plano"><span class="pv">${esc(p.preco)}</span><span class="peq suave">${esc(p.prazo||'')}</span></div>`}
+        ${p.nota?`<p class="peq suave">${esc(p.nota)}</p>`:''}
+      </div>
+    </article>`; }).join('')}
+  ${it.length ? `<div class="port-grade">${it.map((p,i)=> p.destaque && p.ativo ? '' : `<article class="card port" style="${p.ativo?'':'opacity:.6'}">
       <div class="linha-fl" style="justify-content:space-between"><span class="badge ${p.ativo?'dest':''}">${esc(p.tipo)}${p.ativo?'':' · pausado'}</span><button class="btn mini" data-ed="${p.id}">Editar</button></div>
       <h2>${esc(p.nome)}</h2><p class="peq">${esc(p.resumo)}</p>
       ${p.paraQuem?`<p class="peq suave"><span class="forte">Para quem:</span> ${esc(p.paraQuem)}</p>`:''}
@@ -1115,15 +1146,15 @@ const RAPIDAS = ['Oi {{nome}}, tudo bem? Aqui é da ClikMe.', 'Posso te mostrar 
 function conversas(m){
   const ids = Object.keys(S.conversas).filter(contato).sort((a,b)=>{ const la=S.conversas[a].msgs.at(-1)?.t||0, lb=S.conversas[b].msgs.at(-1)?.t||0; return new Date(lb)-new Date(la); });
   if(!convAtiva || !S.conversas[convAtiva]) convAtiva = ids[0];
-  const conectado = S.evo.status==='conectado';
-  m.innerHTML = topo('Atendimento WhatsApp', 'Conversas', `<span class="badge ${conectado?'dest':''}"><span class="ponto ${conectado?'':'oco'}"></span>${conectado?'Instância conectada':'Instância desconectada'}</span>${conectado?'':`<a class="btn pri" href="#conexao">${ic('conexao')}Conectar WhatsApp</a>`}`) + `
+  const oficial = S.provedor==='dispara'; const conectado = oficial ? !!S.dispara.ok : S.evo.status==='conectado';
+  m.innerHTML = topo('Atendimento WhatsApp', 'Conversas', `<span class="badge ${conectado?'dest':''}"><span class="ponto ${conectado?'':'oco'}"></span>${oficial?(conectado?'API oficial conectada':'API oficial desconectada'):(conectado?'Instância conectada':'Instância desconectada')}</span>${conectado?'':`<a class="btn pri" href="#${oficial?'meta':'conexao'}">${ic('conexao')}Conectar WhatsApp</a>`}`) + `
   <div class="chat">
     <div class="chat-lista">
       <div class="chat-busca"><input class="inp" id="cBusca" placeholder="Buscar conversa" aria-label="Buscar conversa"></div>
       <div class="chat-ferr">
         <select class="inp" id="cFiltroLista" aria-label="Filtrar por lista"><option value="">Todas as conversas</option>${S.listas.map(l=>`<option value="${l.id}" ${filtroLista===l.id?'selected':''}>${esc(l.nome)} (${l.ids.length})</option>`).join('')}</select>
         <button class="btn mini" id="cSelModo" aria-pressed="${selModo}">${ic('check')}${selModo?'Concluir':'Selecionar'}</button>
-        ${S.evo.real && conectado ? `<button class="btn mini" id="cSync" title="Buscar conversas no WhatsApp conectado">${ic('setas')}Sincronizar</button>` : ''}
+        ${podeSincronizar() ? `<button class="btn mini" id="cSync" title="Buscar conversas no WhatsApp conectado">${ic('setas')}Sincronizar</button>` : ''}
       </div>
       <div class="chat-ferr" id="cSelBar" ${selModo?'':'hidden'}><span class="peq num" id="cSelN">0 selecionadas</span><input class="inp" id="cListaNome" placeholder="Nome da lista" style="flex:1;min-width:120px;min-height:34px;font-size:13px"><button class="btn mini pri" id="cSalvaLista">Salvar lista</button></div>
       <p class="peq suave" id="cSyncInfo" style="padding:4px 12px" ${S.evo.ultimaSync?'':'hidden'}>${S.evo.ultimaSync?'Sincronizado com o WhatsApp '+(rel(S.evo.ultimaSync)==='agora'?'agora':'há '+rel(S.evo.ultimaSync)):''}</p>
@@ -1146,7 +1177,7 @@ function conversas(m){
     cv.naoLidas = 0; salvar(); renderNav();
     p.innerHTML = `<div class="chat-cab"><span class="av">${iniciais(c.nome)}</span><div style="min-width:200px;flex:1"><div class="forte">${esc(c.nome)}</div><div class="peq suave">${esc(c.empresa)} · <span class="num">${esc(c.tel)}</span></div></div>
       <span class="badge">${ETAPAS.find(e=>e.id===c.etapa).nome}</span><label class="interruptor"><input type="checkbox" id="cIa" ${cv.agente?'checked':''}>Agente de IA</label><button class="btn mini" id="cSug">${ic('ia')}Sugerir resposta</button><button class="btn mini" id="cFicha">${ic('usuario')}Ficha</button><button class="btn mini" id="cAgendar">${ic('relogio')}Agendar</button></div>
-      <div class="chat-msgs" id="cMsgs">${cv.msgs.map(x=>`<div class="msg ${x.de==='eu'?'eu':x.de==='sis'?'sis':x.de==='ia'?'ia':''}">${x.de==='ia'?`<span class="autor">${ic('ia')}${esc(S.agente.nome)}</span>`:''}${esc(x.txt)}<span class="hr num">${hora(new Date(x.t))}${x.de==='eu'||x.de==='ia'?' · enviada':''}</span></div>`).join('') || '<div class="msg sis">Início da conversa. A primeira mensagem para um contato novo deve se apresentar e dizer como você conseguiu o número.</div>'}</div>
+      <div class="chat-msgs" id="cMsgs">${cv.msgs.map(x=>`<div class="msg ${x.de==='eu'?'eu':x.de==='sis'?'sis':x.de==='ia'?'ia':''}">${x.de==='ia'?`<span class="autor">${ic('ia')}${esc(S.agente.nome)}</span>`:''}${esc(x.txt)}<span class="hr num">${hora(new Date(x.t))}${x.de==='eu'||x.de==='ia'?' · '+({sent:'enviada',delivered:'entregue',read:'lida',failed:'falhou'}[x.status]||'enviada'):''}${x.erro?' · '+esc(x.erro):''}</span></div>`).join('') || '<div class="msg sis">Início da conversa. A primeira mensagem para um contato novo deve se apresentar e dizer como você conseguiu o número.</div>'}</div>
       <div class="chat-rapidas">${RAPIDAS.map((r,i)=>`<button class="chip" data-r="${i}">${esc(preencher(r,c)).slice(0,42)}${r.length>42?'…':''}</button>`).join('')}</div>
       <form class="chat-enviar" id="cForm"><textarea class="inp" id="cTxt" rows="1" placeholder="Escreva uma mensagem" aria-label="Mensagem"></textarea><button class="btn pri" type="submit">${ic('enviar')}Enviar</button></form>`;
     const msgs = $('#cMsgs'); msgs.scrollTop = msgs.scrollHeight;
@@ -1160,7 +1191,7 @@ function conversas(m){
       e.preventDefault(); const t=$('#cTxt').value.trim(); if(!t) return;
       const msg={de:'eu', txt:t, t:new Date().toISOString()}; cv.msgs.push(msg); salvar(); painelChat(); lista();
       if(!conectado) toast('Atenção: a instância está desconectada. Mensagem guardada no histórico, sem envio.');
-      if(S.evo.real && conectado){ enviarWhats(c.tel, t).then(()=>toast('Mensagem enviada pelo WhatsApp')).catch(err=>{ cv.msgs.push({de:'sis', txt:'Não enviada: '+msgErroEvo(err), t:new Date().toISOString()}); salvar(); if(view==='conversas'&&convAtiva===c.id) painelChat(); }); return; }
+      if(podeSincronizar()){ enviarWhats(c.tel, t).then(()=>toast('Mensagem enviada pelo WhatsApp')).catch(err=>{ cv.msgs.push({de:'sis', txt:'Não enviada: '+msgErroEvo(err), t:new Date().toISOString()}); salvar(); if(view==='conversas'&&convAtiva===c.id) painelChat(); }); return; }
       // Simula resposta do contato
       setTimeout(async ()=>{ const cv2=S.conversas[c.id]; if(!cv2) return; cv2.msgs.push({de:'ele', txt:['Legal, me conta mais. Como funciona a implantação?','Vocês integram com o Instagram também?','Qual o valor mensal?','O agente de IA responde de madrugada?'][Math.floor(Math.random()*4)], t:new Date().toISOString()}); if(convAtiva!==c.id||view!=='conversas') cv2.naoLidas++; salvar(); if(view==='conversas'){ painelChat(); lista(); } else renderNav();
         if(S.autoFunil.ativo){ analisarFunil([c.id]).then(n=>{ if(n && view==='conversas' && convAtiva===c.id) painelChat(); }); }
@@ -1174,13 +1205,16 @@ function conversas(m){
     const ex = S.listas.find(l=>l.nome.toLowerCase()===nome.toLowerCase());
     if(ex){ ex.ids=[...new Set([...ex.ids, ...selecionadas])]; } else S.listas.push({id:'l'+uid(), nome, ids:[...selecionadas], criada:new Date().toISOString()});
     logAtiv('disparo', `Lista “${nome}” ${ex?'atualizada':'criada'} com ${selecionadas.size} contatos`); salvar(); toast(ex?`Lista ${nome} atualizada. Use em Disparos em massa.`:`Lista ${nome} criada. Use em Disparos em massa.`); selModo=false; selecionadas.clear(); render(); };
-  if($('#cSync')) $('#cSync').onclick = async ()=>{ const b=$('#cSync'); b.disabled=true; b.innerHTML=ic('setas')+'Sincronizando…'; const r = await sincronizarWhats(); if(!document.body.contains(b)) return; b.disabled=false; b.innerHTML=ic('setas')+'Sincronizar'; if(r) render(); };
-  if(S.evo.real && conectado && (!S.evo.ultimaSync || Date.now()-new Date(S.evo.ultimaSync) > 60000)) sincronizarWhats(true).then(r=>{ if(r && view==='conversas') render(); });
+  if($('#cSync')) $('#cSync').onclick = async ()=>{ const b=$('#cSync'); b.disabled=true; b.innerHTML=ic('setas')+'Sincronizando…'; const r = await sincronizarAtual(); if(!document.body.contains(b)) return; b.disabled=false; b.innerHTML=ic('setas')+'Sincronizar'; if(r) render(); };
+  if(podeSincronizar() && (!S.evo.ultimaSync || Date.now()-new Date(S.evo.ultimaSync) > (oficial?10000:60000))) sincronizarAtual(true).then(r=>{ if(r && view==='conversas') render(); });
   lista(); painelChat();
 }
 
 /* ---------------- Disparos em massa ---------------- */
 let dispSel = null;
+let dispTpl = {nome:'', lingua:'pt_BR', map:[]};
+function paramsTemplate(c){ return dispTpl.map.map(m=> m.campo==='fixo' ? m.valor : m.campo==='nome' ? (c.nome||'').split(' ')[0] : m.campo==='telefone' ? c.tel : (c[m.campo]||c.nome||'')); }
+function textoTemplate(c){ const t=(S.dispara.templates||[]).find(x=>x.name===dispTpl.nome && x.language===dispTpl.lingua); const ps=paramsTemplate(c); return corpoTemplate(t||{}).replace(/\{\{(\d+)\}\}/g,(_,k)=>ps[+k-1]||'') || ('[template '+dispTpl.nome+']'); }
 function disparos(m){
   const tags = [...new Set(S.contatos.flatMap(c=>c.tags))];
   if(!dispSel) dispSel = {etapas:new Set(), tags:new Set(), ids:null};
@@ -1213,6 +1247,12 @@ function disparos(m){
         <div class="campo"><label for="dNome">Nome da campanha</label><input class="inp" id="dNome" value="Prospecção dezembro"></div>
         <div class="campo"><label for="dMsg">Texto</label><textarea class="inp" id="dMsg" rows="5">Olá {{nome}}, tudo bem? Aqui é da ClikMe. Vi a {{empresa}} no Google e queria entender como vocês atendem pelo WhatsApp hoje. Posso te mostrar uma ideia em 15 minutos?</textarea>
         <div class="linha-fl"><span class="dica">Inserir variável:</span>${['{{nome}}','{{empresa}}','{{telefone}}'].map(v=>`<button class="chip var-btn" data-v="${v}">${v}</button>`).join('')}</div></div>
+        ${S.provedor==='dispara' ? `<div class="importa" id="dTplBox">
+          <span class="rotulo">Template aprovado (API oficial)</span>
+          <p class="peq suave">Na API oficial, disparos só saem com template aprovado pela Meta. O texto acima fica só como rascunho.</p>
+          <div class="linha-fl"><select class="inp" id="dTpl" style="flex:1;min-width:200px"><option value="">Escolha o template</option>${(S.dispara.templates||[]).filter(x=>x.status==='APPROVED').map((x,i)=>`<option value="${esc(x.name)}|${esc(x.language)}" ${dispTpl.nome===x.name?'selected':''}>${esc(x.name)} · ${esc(x.language)}</option>`).join('')}</select><button class="btn mini" id="dTplAtualiza">${ic('setas')}Atualizar</button></div>
+          <div id="dTplVars" class="pilha" style="gap:8px"></div>
+        </div>` : ''}
         <div class="campo"><label for="dMidia">Mídia (opcional)</label><input class="inp" id="dMidia" type="file" accept="image/*,video/mp4,application/pdf"><span class="dica">Enviada pelo endpoint /message/sendMedia.</span></div>
       </section>
       <section class="card pilha">
@@ -1249,7 +1289,7 @@ function disparos(m){
     $('#dIdsInfo').innerHTML = dispSel.listaId ? `Lista salva: <span class="forte">${esc(dispSel.listaNome)}</span>. <button class="btn link mini" id="dLimpa">Usar filtros</button>` : dispSel.lista ? `Lista enviada: <span class="forte">${esc(dispSel.listaNome)}</span>. <button class="btn link mini" id="dLimpa">Usar filtros</button>` : dispSel.ids ? `Lista vinda da prospecção. <button class="btn link mini" id="dLimpa">Usar filtros</button>` : (dispSel.etapas.size||dispSel.tags.size ? '' : 'Sem filtros: todos os contatos com WhatsApp.');
     $('#dLimpa') && ($('#dLimpa').onclick = ()=>{ dispSel={etapas:new Set(), tags:new Set(), ids:null}; $$('#dListas [data-l]').forEach(x=>x.setAttribute('aria-pressed','false')); atualizar(); });
     $('#dLista').innerHTML = a.map(c=>`<tr><td><span class="nome">${esc(c.nome)}</span></td><td>${esc(c.empresa)}</td><td class="num">${esc(c.tel)}</td></tr>`).join('') || '<tr><td>Nenhum contato com esses filtros.</td></tr>';
-    const c0 = a[0]; const txt = $('#dMsg').value;
+    const c0 = a[0]; const txt = S.provedor==='dispara' && dispTpl.nome ? textoTemplate(c0||{nome:'Cliente', empresa:'Sua Empresa', tel:''}) : $('#dMsg').value;
     $('#dPrev').innerHTML = txt.trim() ? `<div class="msg eu" style="max-width:100%">${esc(preencher(txt, c0 || {nome:'Cliente', empresa:'Sua Empresa', tel:''}))}<span class="hr num">${hora()}</span></div>` : '<span class="peq suave">Escreva a mensagem para ver a prévia.</span>';
     $('#dPrevInfo').textContent = c0 ? `Como ${c0.nome.split(' ')[0]} (${c0.empresa}) vai receber.` : '';
     const mn=+$('#dMin').value||15, mx=+$('#dMax').value||45, lote=+$('#dLote').value||30, pausa=+$('#dPausa').value||0;
@@ -1273,6 +1313,13 @@ function disparos(m){
     dispSel = {etapas:new Set(), tags:new Set(), ids:null, lista, listaNome:importada.nome};
     $$('#dEtapas .chip, #dTags .chip').forEach(b=>b.setAttribute('aria-pressed','false'));
     toast(`Lista pronta: ${lista.length} contatos`); atualizar(); };
+  const varsBox = ()=>{ const box=$('#dTplVars'); if(!box) return; const t=(S.dispara.templates||[]).find(x=>x.name===dispTpl.nome && x.language===dispTpl.lingua); const n=t?varsTemplate(t):0;
+    while(dispTpl.map.length<n) dispTpl.map.push({campo:['nome','empresa','telefone'][dispTpl.map.length]||'fixo', valor:''}); dispTpl.map.length=n;
+    box.innerHTML = n ? dispTpl.map.map((m,i)=>`<div class="linha-fl"><span class="peq forte" style="width:44px">{{${i+1}}}</span><select class="inp" data-vc="${i}" style="width:auto">${[['nome','Primeiro nome'],['empresa','Empresa'],['telefone','Telefone'],['fixo','Texto fixo']].map(([v,l])=>`<option value="${v}" ${m.campo===v?'selected':''}>${l}</option>`).join('')}</select>${m.campo==='fixo'?`<input class="inp" data-vf="${i}" value="${esc(m.valor)}" placeholder="Texto" style="flex:1;min-width:120px">`:''}</div>`).join('') : (t?'<p class="peq suave">Este template não tem variáveis.</p>':'');
+    $$('[data-vc]').forEach(sel=>sel.onchange=()=>{ dispTpl.map[+sel.dataset.vc].campo=sel.value; varsBox(); atualizar(); });
+    $$('[data-vf]').forEach(inp=>inp.oninput=()=>{ dispTpl.map[+inp.dataset.vf].valor=inp.value; atualizar(); }); };
+  if($('#dTpl')){ $('#dTpl').onchange = e=>{ const [n,l]=e.target.value.split('|'); dispTpl={nome:n||'', lingua:l||'pt_BR', map:[]}; varsBox(); atualizar(); };
+    $('#dTplAtualiza').onclick = async ()=>{ try{ await carregarTemplates(); render(); toast('Templates atualizados'); }catch(err){ toast(msgErroDispara(err)); } }; varsBox(); }
   $('#dModelo').onchange = e=>{ if(e.target.value){ $('#dMsg').value=e.target.value; atualizar(); } };
   ['dMsg','dMin','dMax','dLote','dPausa'].forEach(i=>$('#'+i).addEventListener('input', atualizar));
   const dt = new Date(Date.now()+3600e3); dt.setMinutes(0,0,0); $('#dQuando').value = new Date(dt-dt.getTimezoneOffset()*60000).toISOString().slice(0,16);
@@ -1284,11 +1331,12 @@ function disparos(m){
   };
   $('#dEnviar').onclick = ()=>{
     const a = alvo(); if(!a.length){ toast('Erro: nenhum destinatário. Ajuste os filtros.'); return; }
-    if(!$('#dMsg').value.trim()){ toast('Erro: escreva a mensagem antes de enviar.'); return; }
+    if(S.provedor==='dispara'){ if(!dispTpl.nome){ toast('Erro: escolha um template aprovado para disparar pela API oficial.'); return; } }
+    else if(!$('#dMsg').value.trim()){ toast('Erro: escreva a mensagem antes de enviar.'); return; }
     if(S.evo.status!=='conectado') $('#dLog').innerHTML = `<div>Atenção: instância desconectada. Executando em modo simulação.</div>`; else $('#dLog').innerHTML='';
     $('#dEnviar').disabled = true; $('#dStatus').textContent='Enviando'; $('#dStatus').className='badge dest';
     let i=0; const txt=$('#dMsg').value, nome=$('#dNome').value||'Disparo';
-    const real = S.evo.real && S.evo.status==='conectado'; const lote=+$('#dLote').value||30, pausaMin=+$('#dPausa').value||0;
+    const real = podeSincronizar(); const lote=+$('#dLote').value||30, pausaMin=+$('#dPausa').value||0;
     if(real) $('#dLog').innerHTML = `<div>Envio real pela instância ${esc(S.evo.instancia)}. Mantenha esta tela aberta até o fim.</div>`;
     let falhas=0;
     const passo = async () => {
@@ -1297,8 +1345,8 @@ function disparos(m){
       const c=a[i]; const espera = (+$('#dMin').value + Math.random()*((+$('#dMax').value)-(+$('#dMin').value)));
       if(!S.conversas[c.id] && contato(c.id)) S.conversas[c.id]={naoLidas:0,msgs:[]};
       let ok=true, erro='';
-      try{ await enviarWhats(c.tel, preencher(txt,c)); }catch(err){ ok=false; falhas++; erro=msgErroEvo(err); }
-      if(ok && S.conversas[c.id]) S.conversas[c.id].msgs.push({de:'eu', txt:preencher(txt,c), t:new Date().toISOString()});
+      try{ if(S.provedor==='dispara') await enviarTemplate(c.tel, dispTpl.nome, dispTpl.lingua, paramsTemplate(c)); else await enviarWhats(c.tel, preencher(txt,c)); }catch(err){ ok=false; falhas++; erro=msgErroEvo(err); }
+      if(ok && S.conversas[c.id]) S.conversas[c.id].msgs.push({de:'eu', txt:S.provedor==='dispara'?textoTemplate(c):preencher(txt,c), t:new Date().toISOString()});
       i++; const pausaLote = real && i<a.length && i%lote===0 ? pausaMin*60 : 0;
       $('#dLog').insertAdjacentHTML('beforeend', `<div><span class="suave num">${new Date().toLocaleTimeString('pt-BR')}</span> ${ok?'<span class="ok">enviado</span>':'<span class="forte">falhou</span>'} ${esc(c.nome)} · ${esc(c.tel)} <span class="suave">${ok?'':esc(erro)+' '}${i<a.length?`(próximo em ${Math.round(espera+pausaLote)} s${pausaLote?', pausa do lote':''})`:''}</span></div>`);
       $('#dLog').scrollTop = 1e6; $('#dBarra').style.width = (i/a.length*100)+'%';
@@ -1340,7 +1388,7 @@ async function sincronizarWhats(silencioso){
   if(!silencioso || msgsNovas) toast(`WhatsApp sincronizado: ${chats.length} conversas${msgsNovas?`, ${msgsNovas} mensagens novas`:''}${novos?`, ${novos} contato${novos>1?'s novos':' novo'}`:''}`);
   return true;
 }
-setInterval(()=>{ if(view==='conversas' && S.evo.real && S.evo.status==='conectado' && document.visibilityState==='visible') sincronizarWhats(true).then(r=>{ if(r && view==='conversas' && !selModo && !($('#cTxt') && $('#cTxt').value)) render(); }); }, 20000);
+setInterval(()=>{ if(view==='conversas' && podeSincronizar() && document.visibilityState==='visible') sincronizarAtual(true).then(r=>{ if(r && view==='conversas' && !selModo && !($('#cTxt') && $('#cTxt').value)) render(); }); }, 20000);
 
 /* ---------------- Importar lista de contatos ---------------- */
 function lerTextoLista(t){
@@ -1585,6 +1633,7 @@ async function evo(path, method='GET', body){
   return j;
 }
 function msgErroEvo(err){
+  if(S.provedor==='dispara') return msgErroDispara(err);
   if(err.tipo==='config') return S.evo.modo==='vercel' ? 'Erro: informe o endereço do servidor ClikMe e a senha da equipe.' : 'Erro: informe a URL do servidor e a API key.';
   if(S.evo.modo==='vercel' && err.status===401) return 'Erro: senha da equipe incorreta. Confira a variável CRM_SENHA na Vercel.';
   if(S.evo.modo==='vercel' && err.status===503) return 'Erro: o servidor ClikMe ainda não tem as variáveis EVOLUTION_URL, EVOLUTION_API_KEY e CRM_SENHA. Configure na Vercel e faça um novo deploy.';
@@ -1613,7 +1662,73 @@ async function marcarConectado(){
   e.status='conectado'; e.numero=num||'Número conectado'; e.qr=''; e.erro=''; salvar(); logAtiv('conexao', `WhatsApp conectado na instância ${e.instancia}`); renderNav(); if(view==='conexao') render(); toast('WhatsApp conectado');
 }
 function numeroWhats(tel){ let d=String(tel||'').replace(/\D/g,''); if(d.length>=10 && d.length<=11) d='55'+d; return d; }
+/* ---- API oficial (dispara.dev) pelo Servidor ClikMe ---- */
+async function disp(path, method='GET', body){
+  const e=S.evo; if(!e.servidor || !e.senhaEquipe) throw {tipo:'config'};
+  let r; try{ r = await fetch(`${e.servidor.replace(/\/$/,'')}/api/dispara?path=${encodeURIComponent(path)}`, {method, headers:{'x-crm-senha':e.senhaEquipe, 'Content-Type':'application/json'}, body: body?JSON.stringify(body):undefined}); }
+  catch(_){ throw {tipo:'rede'}; }
+  let j=null; try{ j = await r.json(); }catch(_){}
+  if(!r.ok) throw {tipo:'http', status:r.status, msg:String((j && (j.error?.message || j.message)) || '')};
+  return j;
+}
+function msgErroDispara(err){
+  if(err.tipo==='config') return 'Erro: informe o endereço do Servidor ClikMe e a senha da equipe.';
+  if(err.tipo==='rede') return 'Não conseguimos falar com o Servidor ClikMe. Dentro do claude.ai o navegador bloqueia servidores externos: use o CRM publicado na Vercel.';
+  if(err.status===401) return 'Erro: senha da equipe incorreta, ou a chave da Dispara foi recusada. Confira CRM_SENHA e DISPARA_KEY na Vercel.';
+  if(err.status===402) return 'Erro: a assinatura da dispara.dev está inativa. Regularize no painel da Dispara.';
+  if(err.status===503) return 'Erro: ' + (err.msg || 'o servidor ainda não tem a variável DISPARA_KEY.');
+  return 'Erro: ' + (err.msg || 'a Dispara recusou o pedido.');
+}
+function dentroJanela(num){
+  const c = S.contatos.find(x=>numeroWhats(x.tel)===num); const cv = c && S.conversas[c.id]; if(!cv) return false;
+  const ult = [...cv.msgs].reverse().find(m=>m.de==='ele'); return !!ult && (Date.now()-new Date(ult.t)) < 24*3600e3;
+}
+async function enviarTemplate(tel, nome, lingua, params){
+  const n=numeroWhats(tel); if(n.length<12) throw {tipo:'http', status:'', msg:'número de WhatsApp inválido.'};
+  const t = {name:nome, language:{code:lingua||'pt_BR'}}; if(params && params.length) t.components=[{type:'body', parameters:params.map(v=>({type:'text', text:String(v||'-')}))}];
+  return disp('/'+S.dispara.phoneId+'/messages', 'POST', {messaging_product:'whatsapp', to:n, type:'template', template:t});
+}
+const podeSincronizar = ()=> S.provedor==='dispara' ? !!S.dispara.ok : (S.evo.real && S.evo.status==='conectado');
+const sincronizarAtual = (sil)=> S.provedor==='dispara' ? sincronizarDispara(sil) : sincronizarWhats(sil);
+let avisouSemBanco = false;
+async function sincronizarDispara(silencioso){
+  const e=S.evo, d=S.dispara; if(!e.servidor||!e.senhaEquipe) return false;
+  let j; try{ const r = await fetch(`${e.servidor.replace(/\/$/,'')}/api/dispara-eventos?desde=${encodeURIComponent(d.cursor||0)}`, {headers:{'x-crm-senha':e.senhaEquipe}, cache:'no-store'}); j = await r.json(); if(!r.ok) throw {tipo:'http', status:r.status, msg:j?.message}; }
+  catch(err){ if(!silencioso) toast(msgErroDispara(err.tipo?err:{tipo:'rede'})); return false; }
+  if(j.banco===false){ if(!avisouSemBanco){ avisouSemBanco=true; toast('Atenção: o servidor ainda não tem banco para guardar as mensagens recebidas. Conecte o Upstash Redis na Vercel.'); } return false; }
+  let novas=0, novos=0;
+  for(const ev of j.eventos||[]){
+    d.cursor = Math.max(d.cursor||0, ev.r||0);
+    if(ev.tipo==='aviso'){ toast(ev.txt); continue; }
+    const num = String(ev.num||'').replace(/\D/g,''); if(!num) continue;
+    let c = S.contatos.find(x=>numeroWhats(x.tel)===num);
+    if(ev.tipo==='status'){ const cv=c&&S.conversas[c.id]; const m=cv&&cv.msgs.find(x=>x.wid===ev.wid); if(m){ m.status=ev.status; if(ev.erro) m.erro=ev.erro; } continue; }
+    if(!c){ const nome = ev.nome || ('+'+num); c={id:'c'+uid(), nome, empresa:nome, tel:'+'+num, email:'', etapa:'novo', valor:0, tags:['whatsapp-oficial'], origem:'WhatsApp oficial'}; S.contatos.push(c); novos++; }
+    else if(ev.nome && /^\+?\d+$/.test(c.nome)) c.nome = ev.nome;
+    if(ev.tipo!=='msg') continue;
+    const cv = S.conversas[c.id] || (S.conversas[c.id]={naoLidas:0, msgs:[]});
+    if(cv.msgs.some(m=>m.wid===ev.wid)) continue;
+    const igual = !ev.historico && ev.de==='eu' && cv.msgs.find(m=>!m.wid && m.de!=='ele' && m.txt===ev.txt);
+    if(igual){ igual.wid=ev.wid; continue; }
+    cv.msgs.push({wid:ev.wid, de:ev.de, txt:ev.txt + (ev.app?' (pelo celular)':''), t:new Date((ev.t||0)*1000 || Date.now()).toISOString()}); novas++;
+    if(ev.de==='ele' && !ev.historico && convAtiva!==c.id) cv.naoLidas++;
+    if(ev.de==='ele' && !ev.historico && cv.agente && S.agente.modo==='automatico'){ gerarResposta(cv.msgs, c).then(r=>{ if(r){ cv.msgs.push({de:'ia', txt:r.resposta, t:new Date().toISOString()}); enviarWhats(c.tel, r.resposta).catch(()=>{}); salvar(); } }); }
+  }
+  for(const cv of Object.values(S.conversas)) cv.msgs.sort((a,b)=>new Date(a.t)-new Date(b.t));
+  S.evo.ultimaSync = new Date().toISOString(); salvar(); renderNav();
+  if(!silencioso || novas) toast(`WhatsApp oficial: ${novas} mensage${novas===1?'m nova':'ns novas'}${novos?`, ${novos} contato${novos>1?'s novos':' novo'}`:''}`);
+  if(novas && S.autoFunil.ativo) analisarFunil(Object.keys(S.conversas).filter(contato));
+  return true;
+}
 async function enviarWhats(tel, texto){
+  if(S.provedor==='dispara'){
+    if(!S.dispara.ok) return {simulado:true};
+    const n=numeroWhats(tel); if(n.length<12) throw {tipo:'http', status:'', msg:'número de WhatsApp inválido.'};
+    if(!dentroJanela(n)) throw {tipo:'http', status:'', msg:'fora da janela de 24 horas: este contato só pode receber um template aprovado.'};
+    const r = await disp('/'+S.dispara.phoneId+'/messages', 'POST', {messaging_product:'whatsapp', recipient_type:'individual', to:n, type:'text', text:{preview_url:false, body:texto}});
+    const wid = r?.messages?.[0]?.id; if(wid){ const c=S.contatos.find(x=>numeroWhats(x.tel)===n); const cv=c&&S.conversas[c.id]; const m=cv&&[...cv.msgs].reverse().find(x=>!x.wid && x.txt===texto); if(m) m.wid=wid; }
+    return r;
+  }
   const e=S.evo; if(!(e.real && e.status==='conectado')) return {simulado:true};
   const n=numeroWhats(tel); if(n.length<12) throw {tipo:'http', status:'', msg:'número de WhatsApp inválido.'};
   return evo('/message/sendText/'+encodeURIComponent(e.instancia), 'POST', {number:n, text:texto});
@@ -1631,65 +1746,96 @@ function desenharQR(seed){
 
 /* ---------------- API oficial Meta (futuro) ---------------- */
 function meta(m){
-  if(!S.meta) S.meta = {waba:'', phoneId:'', token:'', verify:'', versao:'v21.0', provedor:'evolution'};
-  const x = S.meta;
-  const linhas = [
-    ['Como conecta','QR Code no celular','Número verificado no Meta Business Manager'],
-    ['Custo','Servidor próprio','Cobrança da Meta por mensagem de modelo'],
-    ['Primeiro contato','Texto livre','Somente modelos aprovados pela Meta'],
-    ['Responder cliente','Texto livre','Texto livre por 24 h após a última mensagem do cliente'],
-    ['Disparo em massa','Risco de bloqueio do número','Permitido com modelos de marketing e limites por nível'],
-    ['Selo e botões','Não','Nome verificado, botões e listas interativas'],
-  ];
-  m.innerHTML = topo('Integração · planejada', 'WhatsApp pela <em>API oficial</em> da Meta', `<span class="badge"><span class="ponto oco"></span>Em breve</span>`) + `
-  <section class="card" style="margin-bottom:var(--esp-4)">
-    <div class="card-cab"><h2>Provedor de envio</h2><span class="peq suave">Hoje o CRM envia pela Evolution API.</span></div>
-    <div class="grade g2" role="radiogroup" aria-label="Provedor de envio">
-      <label class="card pilha" style="background:var(--fundo-sutil);cursor:pointer;border-color:${x.provedor==='evolution'?'var(--acao)':'var(--linha)'}"><span class="linha-fl"><input type="radio" name="prov" value="evolution" ${x.provedor==='evolution'?'checked':''}><span class="forte">Evolution API</span><span class="badge dest">Ativo</span></span><span class="peq">Conexão por QR Code. Usado em Conversas, Disparos e Agendamentos.</span></label>
-      <label class="card pilha" style="background:var(--fundo-sutil);opacity:.75;border-color:var(--linha)"><span class="linha-fl"><input type="radio" name="prov" value="meta" disabled><span class="forte">WhatsApp Cloud API (Meta)</span><span class="badge">Em breve</span></span><span class="peq">Integração oficial. Você pode deixar os dados prontos abaixo.</span></label>
+  const d = S.dispara, sv = S.evo.servidor || '';
+  const webhook = sv ? `${sv}/api/dispara-webhook?token=SEU_DISPARA_WEBHOOK_TOKEN` : 'https://SEU-PROJETO.vercel.app/api/dispara-webhook?token=SEU_DISPARA_WEBHOOK_TOKEN';
+  m.innerHTML = topo('WhatsApp · API oficial', 'API oficial pela <em>Dispara</em>', `<span class="badge ${d.ok?'cheio':''}"><span class="ponto ${d.ok?'':'oco'}"></span>${d.ok?'Conectada':'Não conectada'}</span>`) + `
+  <section class="card pilha" style="margin-bottom:var(--esp-4)">
+    <div class="card-cab" style="margin:0"><h2>Provedor do WhatsApp no CRM</h2><span class="peq suave">Vale para Conversas, Disparos, Agendamentos e o agente de IA.</span></div>
+    <div class="grade g2" role="radiogroup" aria-label="Provedor do WhatsApp">
+      <label class="card pilha" style="background:var(--fundo-sutil);cursor:pointer;border-color:${S.provedor!=='dispara'?'var(--acao)':'var(--linha)'}"><span class="linha-fl"><input type="radio" name="prov" value="evolution" ${S.provedor!=='dispara'?'checked':''}><span class="forte">Evolution API</span>${S.evo.status==='conectado'?'<span class="badge dest">Conectada</span>':''}</span><span class="peq">Conexão por QR Code. Texto livre a qualquer hora, sem custo por mensagem, com risco de bloqueio em disparos grandes.</span></label>
+      <label class="card pilha" style="background:var(--fundo-sutil);cursor:pointer;border-color:${S.provedor==='dispara'?'var(--acao)':'var(--linha)'}"><span class="linha-fl"><input type="radio" name="prov" value="dispara" ${S.provedor==='dispara'?'checked':''}><span class="forte">API oficial · Dispara</span>${d.ok?'<span class="badge dest">Conectada</span>':''}</span><span class="peq">WhatsApp Cloud API da Meta. Primeiro contato e disparos só com templates aprovados; texto livre por 24 h depois da última mensagem do cliente.</span></label>
     </div>
   </section>
   <div class="grade g2">
     <section class="card pilha">
-      <h2>Dados da conta Meta</h2>
-      <p class="peq suave">Encontre estes dados no Meta for Developers, em WhatsApp, Configuração da API.</p>
+      <h2>Conexão</h2>
+      <p class="peq">O número é conectado no painel da dispara.dev. A chave fica no Servidor ClikMe (variável <code>DISPARA_KEY</code>), nunca no navegador.</p>
+      <div class="campo"><label for="dsServ">Endereço do Servidor ClikMe</label><input class="inp" id="dsServ" value="${esc(sv)}" placeholder="https://crm-clikme.vercel.app"><span class="dica">O mesmo usado em Conexão Evolution.</span></div>
+      <div class="campo"><label for="dsSenha">Senha da equipe</label><input class="inp" id="dsSenha" type="password" value="${esc(S.evo.senhaEquipe||'')}" autocomplete="off" ${S.cofre && !chaveCofre?'disabled placeholder="Guardada no cofre: abra em Conexão Evolution"':''}></div>
       <div class="grade g2">
-        <div class="campo"><label for="mWaba">ID da conta WhatsApp Business (WABA)</label><input class="inp num" id="mWaba" value="${esc(x.waba)}" placeholder="102938475610293"></div>
-        <div class="campo"><label for="mPhone">ID do número de telefone</label><input class="inp num" id="mPhone" value="${esc(x.phoneId)}" placeholder="109876543210987"></div>
+        <div class="campo"><label for="dsPhone">ID do número (PHONE_NUMBER_ID)</label><input class="inp num" id="dsPhone" value="${esc(d.phoneId)}" placeholder="106540352242922" inputmode="numeric"></div>
+        <div class="campo"><label for="dsWaba">ID da conta (WABA_ID)</label><input class="inp num" id="dsWaba" value="${esc(d.wabaId)}" placeholder="102290129340398" inputmode="numeric"></div>
       </div>
-      <div class="campo"><label for="mToken">Token de acesso permanente</label><input class="inp" id="mToken" type="password" value="${esc(x.token)}" placeholder="${S.cofre && !chaveCofre ? 'Guardado no cofre: abra em Conexão Evolution' : 'Token do usuário do sistema'}" autocomplete="off" ${S.cofre && !chaveCofre?'disabled':''}><span class="dica">${S.cofre ? 'Protegido pelo cofre de credenciais.' : 'Sem cofre, o token fica só enquanto esta aba estiver aberta.'}</span></div>
-      <div class="grade g2">
-        <div class="campo"><label for="mVerify">Token de verificação do webhook</label><input class="inp" id="mVerify" value="${esc(x.verify)}" placeholder="Uma frase secreta sua"></div>
-        <div class="campo"><label for="mVer">Versão da Graph API</label><input class="inp" id="mVer" value="${esc(x.versao)}"></div>
-      </div>
-      <div class="campo"><span class="rotulo">URL do webhook (para colar na Meta)</span><input class="inp" readonly value="https://api.suaempresa.com.br/webhooks/meta" aria-label="URL do webhook"></div>
-      <div class="linha-fl"><button class="btn" id="mSalvar">Salvar para conexão futura</button><button class="btn pri" disabled title="Disponível quando a integração for lançada">${ic('oficial')}Conectar com a Meta</button></div>
+      <span class="peq suave">Os dois IDs aparecem na visão geral do número, no painel da dispara.dev.</span>
+      <div class="linha-fl"><button class="btn pri" id="dsTestar">${ic('raio')}Salvar e testar conexão</button></div>
+      <p class="peq" id="dsInfo" role="status">${d.ok?'Conexão confirmada: o servidor leu os templates do número.':''}</p>
     </section>
     <section class="card pilha">
-      <h2>Evolution API ou API oficial</h2>
-      <div class="tabela-wrap"><table><thead><tr><th></th><th>Evolution</th><th>Oficial Meta</th></tr></thead><tbody>
-        ${linhas.map(l=>`<tr><td class="forte peq">${l[0]}</td><td class="peq">${l[1]}</td><td class="peq">${l[2]}</td></tr>`).join('')}
-      </tbody></table></div>
-      <p class="peq suave">Os dois provedores podem conviver: Evolution para atendimento do dia a dia e API oficial para disparos em escala com modelos aprovados.</p>
+      <h2>Receber mensagens (webhook)</h2>
+      <p class="peq">A API oficial não tem lista de conversas para consultar: as mensagens chegam por webhook. O Servidor ClikMe recebe, guarda no banco e o CRM busca a cada 15 segundos.</p>
+      <ol class="passos">
+        <li>Na Vercel, em Storage, conecte um banco <span class="forte">Upstash Redis</span> ao projeto. Ele cria as variáveis <code>KV_REST_API_URL</code> e <code>KV_REST_API_TOKEN</code>.</li>
+        <li>Crie a variável <code>DISPARA_WEBHOOK_TOKEN</code> com uma senha longa e faça Redeploy.</li>
+        <li>No painel da dispara.dev, em Webhooks do número, cadastre o endereço abaixo, trocando o final pela sua senha.</li></ol>
+      <pre class="cod" id="dsHook" style="white-space:pre-wrap;word-break:break-all">${esc(webhook)}</pre>
+      <button class="btn mini" id="dsCopiaHook">${ic('copiar')}Copiar endereço</button>
+      <div class="pilha" style="gap:6px;border-top:var(--traco-hairline) solid var(--linha);padding-top:var(--esp-3)">
+        <h3>Número que já usa o app WhatsApp Business</h3>
+        <p class="peq suave">Se o número foi conectado por coexistência, a Meta envia os contatos e até 180 dias de conversas, uma única vez e só nas primeiras 24 horas. Cadastre o webhook antes.</p>
+        <div class="linha-fl"><button class="btn mini" id="dsSyncCont">Pedir contatos do app</button><button class="btn mini" id="dsSyncHist">Pedir histórico de conversas</button></div>
+      </div>
     </section>
   </div>
-  <section class="card" style="margin-top:var(--esp-4)"><div class="card-cab"><h2>O que a integração vai trazer</h2></div>
-    <div class="grade g3">
-      <div class="pilha" style="gap:4px"><h3>Modelos de mensagem</h3><p class="peq">Criar, enviar para aprovação e acompanhar o status dos modelos (marketing, utilidade, autenticação) sem sair do CRM.</p></div>
-      <div class="pilha" style="gap:4px"><h3>Disparos com modelos</h3><p class="peq">Disparos em massa e agendamentos passam a usar modelos aprovados, com variáveis do contato.</p></div>
-      <div class="pilha" style="gap:4px"><h3>Qualidade do número</h3><p class="peq">Nível de envio diário, classificação de qualidade e custo estimado por conversa, no Painel.</p></div>
-    </div>
-<pre class="cod" style="margin-top:var(--esp-4)"><b># Envio de modelo pela Cloud API (referência para o backend)</b>
-curl -X POST https://graph.facebook.com/${esc(x.versao||'v21.0')}/${esc(x.phoneId||'PHONE_NUMBER_ID')}/messages \
-  -H "Authorization: Bearer ${x.token?'••••••••':'TOKEN'}" -H "Content-Type: application/json" \
-  -d '{"messaging_product":"whatsapp","to":"5519998124410","type":"template",
-       "template":{"name":"apresentacao_clikme","language":{"code":"pt_BR"},
-       "components":[{"type":"body","parameters":[{"type":"text","text":"Marina"}]}]}}'</pre>
+  <section class="card" style="margin-top:var(--esp-4)">
+    <div class="card-cab"><h2>Templates do número</h2><div class="linha-fl"><button class="btn mini" id="dsTpls">${ic('setas')}Atualizar lista</button><button class="btn mini pri" id="dsNovoTpl">${ic('mais')}Criar template</button></div></div>
+    <div id="dsTplLista">${tabelaTemplates()}</div>
+    <p class="peq suave" style="margin-top:var(--esp-3)">Templates passam pela análise da Meta, que leva de minutos a algumas horas. Só os aprovados aparecem em Disparos em massa.</p>
   </section>`;
-  $('#mSalvar').onclick = async ()=>{ const tk=$('#mToken').value.trim(); Object.assign(x, {waba:$('#mWaba').value.trim(), phoneId:$('#mPhone').value.trim(), verify:$('#mVerify').value.trim(), versao:$('#mVer').value.trim()||'v21.0'}); if(!(S.cofre && !chaveCofre)) x.token=tk; salvar();
-    if(chaveCofre){ await trancarNoCofre(); toast('Dados da Meta salvos. O token foi guardado no cofre.'); } else toast(tk && !S.cofre ? 'Dados salvos. Crie o cofre em Conexão Evolution para guardar o token.' : 'Dados da Meta salvos para a conexão futura'); render(); };
+  const ler = ()=>{ const u=$('#dsServ').value.trim().replace(/\/$/,''); if(u) S.evo.servidor=u; if(!$('#dsSenha').disabled) S.evo.senhaEquipe=$('#dsSenha').value; d.phoneId=$('#dsPhone').value.replace(/\D/g,''); d.wabaId=$('#dsWaba').value.replace(/\D/g,''); salvar(); if(chaveCofre) trancarNoCofre(); };
+  $$('[name=prov]').forEach(r=>r.onchange=()=>{ S.provedor=r.value; salvar(); renderNav(); render(); toast(r.value==='dispara'?'O CRM agora usa a API oficial pela Dispara':'O CRM agora usa a Evolution API'); });
+  $('#dsTestar').onclick = async ()=>{ ler(); const b=$('#dsTestar'); if(!d.phoneId||!d.wabaId){ toast('Erro: informe o ID do número e o ID da conta.'); return; } b.disabled=true; $('#dsInfo').textContent='Testando…';
+    try{ await carregarTemplates(); d.ok=true; $('#dsInfo').textContent='Conexão confirmada: o servidor leu os templates do número.'; logAtiv('conexao','API oficial da Dispara conectada'); toast('API oficial conectada'); }
+    catch(err){ d.ok=false; $('#dsInfo').textContent=msgErroDispara(err); }
+    b.disabled=false; salvar(); renderNav(); if(d.ok) render(); else $('#dsTplLista').innerHTML=tabelaTemplates(); };
+  $('#dsTpls').onclick = async ()=>{ ler(); try{ await carregarTemplates(); $('#dsTplLista').innerHTML=tabelaTemplates(); toast('Templates atualizados'); }catch(err){ toast(msgErroDispara(err)); } };
+  $('#dsCopiaHook').onclick = ()=>copiar($('#dsHook').textContent);
+  const pedir = async (tipo)=>{ ler(); try{ await disp('/'+d.phoneId+'/smb_app_data','POST',{messaging_product:'whatsapp', sync_type:tipo}); toast(tipo==='history'?'Histórico pedido. As conversas chegam pelo webhook nos próximos minutos.':'Contatos pedidos. Eles chegam pelo webhook.'); }catch(err){ toast(msgErroDispara(err)); } };
+  $('#dsSyncCont').onclick = ()=>pedir('smb_app_state_sync');
+  $('#dsSyncHist').onclick = ()=>pedir('history');
+  $('#dsNovoTpl').onclick = ()=>gavetaTemplate();
 }
-
+function tabelaTemplates(){
+  const t = S.dispara.templates||[];
+  if(!t.length) return '<div class="vazio">Nenhum template carregado. Conecte o número e toque em Atualizar lista.</div>';
+  const ST = {APPROVED:'Aprovado', PENDING:'Em análise', REJECTED:'Rejeitado', PAUSED:'Pausado', DISABLED:'Desativado'};
+  return `<div class="tabela-wrap"><table><thead><tr><th>Nome</th><th>Categoria</th><th>Texto</th><th>Situação</th></tr></thead><tbody>${t.map(x=>`<tr><td class="nome">${esc(x.name)}<br><span class="peq suave">${esc(x.language)}</span></td><td class="peq">${esc(x.category||'')}</td><td class="peq">${esc(corpoTemplate(x)).slice(0,140)}</td><td><span class="badge ${x.status==='APPROVED'?'cheio':''}">${ST[x.status]||esc(x.status||'')}</span></td></tr>`).join('')}</tbody></table></div>`;
+}
+function corpoTemplate(x){ return ((x.components||[]).find(c=>String(c.type).toUpperCase()==='BODY')||{}).text || ''; }
+function varsTemplate(x){ return Math.max(0, ...[...corpoTemplate(x).matchAll(/\{\{(\d+)\}\}/g)].map(m=>+m[1])); }
+async function carregarTemplates(){
+  const d=S.dispara; let lista=[], after='', voltas=0;
+  do{ const r = await disp(`/${d.wabaId}/message_templates?limit=100${after?'&after='+encodeURIComponent(after):''}`); lista = lista.concat(r?.data||[]); after = r?.paging?.cursors?.after && (r?.data||[]).length===100 ? r.paging.cursors.after : ''; voltas++; } while(after && voltas<5);
+  d.templates = lista.map(x=>({name:x.name, language:x.language, status:x.status, category:x.category, components:(x.components||[]).filter(c=>String(c.type).toUpperCase()==='BODY').map(c=>({type:'BODY', text:c.text}))}));
+  salvar(); return d.templates;
+}
+function gavetaTemplate(){
+  gaveta('Criar template', `
+    <div class="campo"><label for="tNome">Nome</label><input class="inp" id="tNome" placeholder="apresentacao_clikme"><span class="dica">Só letras minúsculas, números e _.</span></div>
+    <div class="grade g2"><div class="campo"><label for="tCat">Categoria</label><select class="inp" id="tCat"><option value="MARKETING">Marketing</option><option value="UTILITY">Utilidade</option></select></div>
+    <div class="campo"><label for="tLang">Idioma</label><input class="inp" id="tLang" value="pt_BR"></div></div>
+    <div class="campo"><label for="tCorpo">Texto</label><textarea class="inp" id="tCorpo" style="min-height:140px">Olá, {{1}}! Aqui é da ClikMe. Ajudamos empresas como a {{2}} a responder clientes no WhatsApp com CRM e agente de IA. Podemos conversar 15 minutos esta semana?</textarea><span class="dica">Variáveis como {{1}}, {{2}}, em ordem. Até 1.024 caracteres.</span></div>
+    <div id="tExemplos" class="pilha" style="gap:8px"></div>
+    <button class="btn pri" id="tEnviar">${ic('enviar')}Enviar para análise da Meta</button>`,
+  (g, fechar)=>{
+    const ex = ()=>{ const n = Math.max(0, ...[...$('#tCorpo',g).value.matchAll(/\{\{(\d+)\}\}/g)].map(m=>+m[1])); const atuais=[...g.querySelectorAll('[data-ex]')].map(i=>i.value); $('#tExemplos',g).innerHTML = [...Array(n)].map((_,i)=>`<div class="campo"><label for="tEx${i}">Exemplo para {{${i+1}}}</label><input class="inp" id="tEx${i}" data-ex value="${esc(atuais[i]||['Marina','Clínica Sorriso Pleno','terça'][i]||'')}"></div>`).join(''); };
+    $('#tCorpo',g).addEventListener('input', ex); ex();
+    $('#tEnviar',g).onclick = async ()=>{ const nome=$('#tNome',g).value.trim(); const corpo=$('#tCorpo',g).value.trim(); const exs=[...g.querySelectorAll('[data-ex]')].map(i=>i.value.trim());
+      if(!/^[a-z0-9_]+$/.test(nome)){ toast('Erro: o nome aceita só letras minúsculas, números e _.'); return; } if(!corpo){ toast('Erro: escreva o texto do template.'); return; } if(exs.some(x=>!x)){ toast('Erro: preencha um exemplo para cada variável.'); return; }
+      const comp = {type:'BODY', text:corpo}; if(exs.length) comp.example = {body_text:[exs]};
+      try{ const r = await disp(`/${S.dispara.wabaId}/message_templates`, 'POST', {name:nome, language:$('#tLang',g).value.trim()||'pt_BR', category:$('#tCat',g).value, components:[comp]}); S.dispara.templates.unshift({name:nome, language:$('#tLang',g).value.trim()||'pt_BR', status:r?.status||'PENDING', category:$('#tCat',g).value, components:[{type:'BODY', text:corpo}]}); salvar(); fechar(); toast('Template enviado para a análise da Meta'); if(view==='meta') render(); }
+      catch(err){ toast(msgErroDispara(err)); } };
+  });
+}
 /* ---------------- Prospecção Maps ---------------- */
 let prosp = {res:[], sel:new Set(), busca:{seg:'Clínica odontológica', cidade:'Campinas, SP', raio:'10'}};
 const DDD = {'são paulo':11,'campinas':19,'rio de janeiro':21,'belo horizonte':31,'curitiba':41,'porto alegre':51,'salvador':71,'recife':81,'fortaleza':85,'brasília':61,'goiânia':62,'florianópolis':48,'santos':13,'ribeirão preto':16,'sorocaba':15};
